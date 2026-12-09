@@ -29,7 +29,6 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @Tag(name = "Autenticação")
 class AutenticacaoController {
-
     private final AutenticarClienteUseCase autenticarCliente;
     private final AutenticarAdministradorUseCase autenticarAdministrador;
     private final CadastrarContaUseCase cadastrarConta;

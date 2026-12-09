@@ -8,7 +8,6 @@ import br.com.archat.dominio.integracao.EnvioDeIntegracao;
 import java.time.Clock;
 import java.util.List;
 
-/** Entrega os avisos pendentes ao sistema da empresa, com novas tentativas quando ele falha. */
 public class DespacharIntegracoesUseCase {
     private static final int LOTE = 20;
 

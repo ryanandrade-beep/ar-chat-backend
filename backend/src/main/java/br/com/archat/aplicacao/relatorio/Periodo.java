@@ -4,9 +4,7 @@ import br.com.archat.dominio.excecao.RegraDeNegocioException;
 
 import java.time.Instant;
 
-/** Intervalo [de, ate) de um relatório. */
 public record Periodo(Instant de, Instant ate) {
-
     public Periodo {
         if (de == null || ate == null) {
             throw new RegraDeNegocioException("Informe a data inicial e a data final do período");

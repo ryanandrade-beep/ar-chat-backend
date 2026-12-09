@@ -6,7 +6,6 @@ import org.springframework.stereotype.Component;
 
 @Component
 class CodificadorSenhaBCrypt implements CodificadorSenha {
-
     private final BCryptPasswordEncoder bcrypt = new BCryptPasswordEncoder();
 
     @Override

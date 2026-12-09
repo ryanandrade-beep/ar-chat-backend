@@ -3,7 +3,6 @@ package br.com.archat.dominio.integracao;
 import java.time.Instant;
 import java.util.UUID;
 
-/** Um aviso a entregar: nasce pendente na mesma transação do fato e é enviado em segundo plano, com novas tentativas. */
 public final class EnvioDeIntegracao {
     public enum Status { PENDENTE, ENVIADO, FALHOU }
 

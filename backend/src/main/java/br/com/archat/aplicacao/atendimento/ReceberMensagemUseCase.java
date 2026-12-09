@@ -30,10 +30,6 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
-/**
- * Registra uma mensagem escrita pelo cliente final: grava na conversa, conta como não lida e abre ou
- * atualiza o atendimento (status "aguardando"). Não tem custo e não passa pela fila.
- */
 public class ReceberMensagemUseCase {
     private final DestinatarioRepositorio destinatarios;
     private final ConversaRepositorio conversas;

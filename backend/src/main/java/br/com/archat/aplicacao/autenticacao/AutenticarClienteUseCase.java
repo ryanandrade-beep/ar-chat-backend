@@ -19,7 +19,6 @@ import java.time.Duration;
 import java.util.List;
 
 public class AutenticarClienteUseCase {
-
     private final ClienteRepositorio clientes;
     private final ServicoToken tokens;
     private final Clock relogio;
@@ -109,7 +108,6 @@ public class AutenticarClienteUseCase {
     }
 
     public record ClienteAutenticado(String token, Cliente cliente, Operador operador) {
-
         public ClienteAutenticado(String token, Cliente cliente) {
             this(token, cliente, null);
         }

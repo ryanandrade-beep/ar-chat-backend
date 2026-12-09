@@ -11,12 +11,7 @@ import java.time.Clock;
 import java.util.List;
 import java.util.UUID;
 
-/**
- * Coloca na fila de envio as mensagens de campanhas agendadas ou com pausa entre envios cujo horário chegou.
- * O horário fica no banco, então o agendamento sobrevive a uma reinicialização do sistema.
- */
 public class LiberarMensagensAgendadasUseCase {
-
     private static final int LOTE = 200;
 
     private final LiberacoesDeMensagens liberacoes;

@@ -33,7 +33,6 @@ import java.util.UUID;
 @RequestMapping("/messages")
 @Tag(name = "Mensagens")
 class MensagemController {
-
     private final EnviarMensagemUseCase enviar;
     private final ConsultarMensagensUseCase consultar;
     private final ConfirmarRecebimentoUseCase confirmarRecebimento;

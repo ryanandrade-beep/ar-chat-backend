@@ -10,7 +10,6 @@ import java.time.Clock;
 import java.time.Duration;
 
 public class AutenticarAdministradorUseCase {
-
     private final AdministradorRepositorio administradores;
     private final CodificadorSenha codificador;
     private final ServicoToken tokens;

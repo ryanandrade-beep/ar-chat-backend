@@ -13,10 +13,6 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
-/**
- * Departamentos em que cada operador atua. Só valem departamentos da própria empresa; o perfil do responsável
- * (dono) não é vinculado a departamento.
- */
 public class GerenciarDepartamentosDoOperadorUseCase {
     private final DepartamentosDosOperadores vinculos;
     private final GerenciarOperadoresUseCase operadores;

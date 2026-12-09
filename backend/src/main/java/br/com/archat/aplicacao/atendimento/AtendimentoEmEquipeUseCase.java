@@ -17,12 +17,7 @@ import java.time.Clock;
 import java.util.Set;
 import java.util.UUID;
 
-/**
- * Atendimento em equipe: participar de uma conversa que já tem responsável, trocar notas internas e
- * transferir para outro operador ou departamento deixando um recado.
- */
 public class AtendimentoEmEquipeUseCase {
-
     private final ConversaRepositorio conversas;
     private final ParticipanteRepositorio participantes;
     private final OperadorRepositorio operadores;

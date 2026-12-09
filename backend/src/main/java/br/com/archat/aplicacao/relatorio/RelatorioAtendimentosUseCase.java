@@ -21,12 +21,7 @@ import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-/**
- * Atendimentos finalizados no período: quem foi atendido, quanto tempo a empresa levou para responder
- * pela primeira vez, quanto o cliente esperou até o operador iniciar e quanto durou o atendimento em si, com médias e a quantidade por dia.
- */
 public class RelatorioAtendimentosUseCase {
-
     private final AtendimentoRepositorio atendimentos;
     private final ConversaRepositorio conversas;
     private final DestinatarioRepositorio destinatarios;
@@ -103,7 +98,6 @@ public class RelatorioAtendimentosUseCase {
     }
 
     public record Filtro(UUID operadorId, OrigemAtendimento origem, String busca, UUID departamentoId) {
-
         public static final Filtro NENHUM = new Filtro(null, null, null, null);
 
         public Filtro(UUID operadorId, OrigemAtendimento origem, String busca) {

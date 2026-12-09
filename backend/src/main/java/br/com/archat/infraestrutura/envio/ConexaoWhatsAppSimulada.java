@@ -11,7 +11,6 @@ import java.util.List;
 @Component
 @ConditionalOnProperty(name = "archat.envio.provedor", havingValue = "simulado", matchIfMissing = true)
 class ConexaoWhatsAppSimulada implements ConexaoWhatsApp {
-
     @Override
     public SituacaoConexao situacao(java.util.UUID clienteId) {
         return new SituacaoConexao("simulado", true, true, "Envio simulado: nenhuma conexão real é necessária");
@@ -34,6 +33,13 @@ class ConexaoWhatsAppSimulada implements ConexaoWhatsApp {
     @Override
     public List<ContatoWhatsApp> listarContatos(java.util.UUID clienteId, int pagina, int tamanhoPagina) {
         return List.of();
+    }
+
+    @Override
+    public String criarGrupo(java.util.UUID clienteId, String nome, List<String> telefones) {
+        long numero = 120363000000000000L + Math.floorMod(java.util.UUID.randomUUID().getMostSignificantBits(), 999_999_999_999L);
+        LoggerFactory.getLogger(ConexaoWhatsAppSimulada.class).info("Grupo simulado {} criado com {} contato(s)", nome, telefones.size());
+        return numero + "-group";
     }
 
     @Override

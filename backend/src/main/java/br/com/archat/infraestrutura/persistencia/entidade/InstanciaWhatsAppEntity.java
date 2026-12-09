@@ -11,7 +11,6 @@ import java.util.UUID;
 @Entity
 @Table(name = "instancia_whatsapp")
 public class InstanciaWhatsAppEntity {
-
     @Id
     @Column(name = "cliente_id")
     private UUID clienteId;

@@ -12,13 +12,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
-/**
- * Traz os contatos da agenda do WhatsApp conectado para o cadastro de destinatários. Contatos já cadastrados
- * (com ou sem o DDI 55) são ignorados. Os importados entram sem consentimento para ofertas (LGPD): o cliente
- * marca depois quem aceitou receber campanhas.
- */
 public class ImportarContatosUseCase {
-
     public static final int MAXIMO_POR_IMPORTACAO = 500;
 
     private final ConexaoWhatsApp conexao;

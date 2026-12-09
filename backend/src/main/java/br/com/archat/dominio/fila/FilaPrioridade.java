@@ -6,16 +6,7 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Optional;
 
-/**
- * Fila com dois níveis de prioridade. Urgentes saem antes das normais, mas, após
- * {@code limiteUrgentesSeguidas} urgentes consecutivas, uma normal é atendida, se houver,
- * para que as normais não fiquem esperando para sempre (starvation).
- * Dentro de cada prioridade a ordem é FIFO. Enfileirar e retirar custam O(1).
- * <p>
- * Não é thread-safe: quem a compartilha entre threads deve sincronizar o acesso.
- */
 public class FilaPrioridade<T> {
-
     private final Deque<T> urgentes = new ArrayDeque<>();
     private final Deque<T> normais = new ArrayDeque<>();
     private final int limiteUrgentesSeguidas;

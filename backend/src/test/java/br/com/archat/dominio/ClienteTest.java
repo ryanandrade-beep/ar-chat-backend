@@ -16,7 +16,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class ClienteTest {
-
     private static final Documento CPF = new Documento("52998224725", TipoDocumento.CPF);
 
     static Cliente prePago(String saldo) {
@@ -29,7 +28,6 @@ class ClienteTest {
 
     @Nested
     class PrePago {
-
         @Test
         void cincoMensagensNormaisComDezReaisDeixamOitoESetentaECinco() {
             Cliente cliente = prePago("10.00");
@@ -62,7 +60,6 @@ class ClienteTest {
 
     @Nested
     class PosPago {
-
         @Test
         void limiteDeCinquentaComQuarentaUsadosDeixaSeteECinquenta() {
             Cliente cliente = posPago("50.00");
@@ -92,7 +89,6 @@ class ClienteTest {
 
     @Nested
     class ConversaoDePlano {
-
         @Test
         void saldoDoPrePagoViraCreditoNoPosPago() {
             Cliente cliente = prePago("3.00");

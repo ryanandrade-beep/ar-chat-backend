@@ -3,9 +3,7 @@ package br.com.archat.aplicacao.cliente;
 import br.com.archat.aplicacao.porta.ClienteRepositorio;
 import br.com.archat.aplicacao.porta.UnidadeDeTrabalho;
 
-/** Executado no início de cada mês: o consumo dos clientes pós-pagos volta a zero. */
 public class ReiniciarConsumoMensalUseCase {
-
     private final ClienteRepositorio clientes;
     private final UnidadeDeTrabalho unidadeDeTrabalho;
 

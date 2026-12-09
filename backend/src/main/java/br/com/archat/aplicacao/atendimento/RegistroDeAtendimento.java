@@ -1,22 +1,23 @@
 package br.com.archat.aplicacao.atendimento;
 
 import br.com.archat.aplicacao.porta.AtendimentoRepositorio;
+import br.com.archat.aplicacao.porta.Protocolos;
 import br.com.archat.dominio.atendimento.Atendimento;
 import br.com.archat.dominio.conversa.Conversa;
 
 import java.time.Instant;
 
-/**
- * Mantém o atendimento da conversa em dia com as mensagens trocadas. Usado pelos casos de uso de envio
- * e de recebimento, sempre dentro da mesma transação deles. Mensagens de campanha não passam por aqui:
- * marketing não abre atendimento, só a resposta do cliente final abre.
- */
 public class RegistroDeAtendimento {
-
     private final AtendimentoRepositorio atendimentos;
+    private final Protocolos protocolos;
 
     public RegistroDeAtendimento(AtendimentoRepositorio atendimentos) {
+        this(atendimentos, null);
+    }
+
+    public RegistroDeAtendimento(AtendimentoRepositorio atendimentos, Protocolos protocolos) {
         this.atendimentos = atendimentos;
+        this.protocolos = protocolos;
     }
 
     public Atendimento aoResponder(Conversa conversa, Instant agora) {
@@ -41,6 +42,9 @@ public class RegistroDeAtendimento {
 
     private Atendimento salvar(Conversa conversa, Atendimento atendimento) {
         atendimentos.salvar(atendimento);
+        if (protocolos != null) {
+            protocolos.gerar(atendimento.id(), atendimento.clienteId(), atendimento.abertoEm());
+        }
         conversa.atualizarStatusAtendimento(atendimento.status());
         return atendimento;
     }

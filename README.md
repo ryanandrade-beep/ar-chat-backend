@@ -29,7 +29,7 @@ ar-chat-backend/
 | Cadastros | Clientes · Destinatários (contatos e grupos do WhatsApp) · Administradores |
 | Movimentações | **Realizar Atendimento** (responder, colocar em espera, retomar, finalizar) · **Disparar Campanha de Marketing** · Movimentar Créditos e Limites |
 | Relatórios | **Atendimentos Finalizados** · Faturamento por Cliente · Desempenho das Campanhas (todos exportam CSV) |
-| Apoio | Criar conta, login por e-mail e senha e recuperação de senha · Fila de envio com prioridade (worker) · Receber mensagens (webhook) · Canal: **WhatsApp Web** (Z-API) e WhatsApp Business (**em breve**) |
+| Apoio | Criar conta, login por e-mail e senha e recuperação de senha · Fila de envio com prioridade (worker) · Receber mensagens (webhook) · Canal: **WhatsApp Web** (Z-API) |
 
 ### Funcionalidades adicionais
 
@@ -261,8 +261,11 @@ docs/fontes/gerar-diagramas.sh /caminho/completo/plantuml.jar   # gera 03-diagra
 ### Arquitetura
 ![Arquitetura do sistema](docs/03-diagramas/07-arquitetura.svg)
 
-### Entidade e relacionamento (DER)
-![Diagrama de entidade e relacionamento](docs/03-diagramas/06-der.svg)
+### Entidade e relacionamento (DER) – núcleo
+![Diagrama de entidade e relacionamento: núcleo](docs/03-diagramas/06-der.svg)
+
+### Entidade e relacionamento (DER) – funcionalidades adicionais
+![Diagrama de entidade e relacionamento: funcionalidades adicionais](docs/03-diagramas/06b-der-adicionais.svg)
 
 ### Protótipos
 ![Tela de atendimento](docs/04-prototipos/09-prototipo-atendimento.png)
@@ -284,12 +287,11 @@ As dependências apontam sempre para dentro; o teste `ArquiteturaLimpaTest` falh
 
 - **Fila com prioridade**: duas filas FIFO (urgente e normal), com custo O(1) para enfileirar e retirar.
 - **Consistência financeira**: bloqueio do cliente (`SELECT … FOR UPDATE`) durante a cobrança.
-- **Canal como porta** (`EnvioMensagemGateway`): simulado ou Z-API; o WhatsApp Business entra como novo adaptador.
+- **Canal como porta** (`EnvioMensagemGateway`): simulado ou Z-API.
 - **Webhook de saída**: assinatura HMAC-SHA256 e despacho assíncrono com novas tentativas.
 
-### Limitações / próximos passos
+### Limitações conhecidas
 
-- Token JWT padrão (RFC 7519) — hoje o token é assinado com HMAC-SHA256 num formato próprio.
-- Envio de e-mail real (SMTP) — hoje o código de recuperação de senha vai para o log.
-- Chave de idempotência no envio (evitar cobrança duplicada em reenvio da mesma requisição).
-- Canal WhatsApp Business (API oficial) — "em breve".
+- O token é assinado com HMAC-SHA256 num formato próprio (não é um JWT padrão).
+- O código de recuperação de senha vai para o log (e pelo WhatsApp, quando o número está conectado).
+- O envio não tem chave de idempotência: reenviar a mesma requisição cobra de novo.

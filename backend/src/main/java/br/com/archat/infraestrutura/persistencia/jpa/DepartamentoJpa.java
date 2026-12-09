@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.UUID;
 
 public interface DepartamentoJpa extends JpaRepository<DepartamentoEntity, UUID> {
-
     List<DepartamentoEntity> findByClienteId(UUID clienteId);
 
     java.util.Optional<DepartamentoEntity> findFirstByClienteIdAndGeralTrue(UUID clienteId);

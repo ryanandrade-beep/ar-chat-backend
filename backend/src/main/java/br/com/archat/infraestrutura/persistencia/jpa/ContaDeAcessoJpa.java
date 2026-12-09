@@ -7,7 +7,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface ContaDeAcessoJpa extends JpaRepository<ContaDeAcessoEntity, UUID> {
-
     Optional<ContaDeAcessoEntity> findByEmail(String email);
 
     boolean existsByEmail(String email);

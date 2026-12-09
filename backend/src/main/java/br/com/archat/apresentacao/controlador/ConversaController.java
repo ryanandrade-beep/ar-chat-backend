@@ -42,7 +42,6 @@ import java.util.UUID;
 @RequestMapping("/conversations")
 @Tag(name = "Atendimento", description = "Conversas e o status do atendimento: aguardando, em andamento, em espera e finalizado")
 class ConversaController {
-
     private final ConsultarConversasUseCase conversas;
     private final ConsultarMensagensUseCase mensagens;
     private final GerenciarAtendimentoUseCase atendimento;
@@ -54,6 +53,16 @@ class ConversaController {
     private final AtendimentoEmEquipeUseCase equipe;
     private final GerenciarEntregasUseCase entregas;
     private final RegistrarAuditoriaUseCase auditoria;
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private br.com.archat.aplicacao.porta.Protocolos protocolos;
+    @org.springframework.beans.factory.annotation.Autowired
+    private br.com.archat.aplicacao.porta.DepartamentosDosOperadores departamentosDosOperadores;
+    @org.springframework.beans.factory.annotation.Autowired
+    private br.com.archat.aplicacao.porta.FotosDosContatos fotos;
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private br.com.archat.aplicacao.porta.ConexaoWhatsApp whatsapp;
+
+    private static final java.time.Duration VALIDADE_DA_FOTO = java.time.Duration.ofHours(1);
 
     ConversaController(ConsultarConversasUseCase conversas, ConsultarMensagensUseCase mensagens,
                        GerenciarAtendimentoUseCase atendimento, ReceberMensagemUseCase receber,
@@ -79,7 +88,9 @@ class ConversaController {
                                       @RequestParam(required = false) UUID department) {
         Map<UUID, String> nomes = nomesDosOperadores(cliente);
         Map<UUID, String> setores = nomesDosDepartamentos(cliente);
+        var visivel = visibilidade(cliente);
         return conversas.listar(cliente.id(), search, status == null ? null : ApiEnums.atendimento(status)).stream()
+                .filter(r -> visivel.test(r.conversa()))
                 .filter(r -> "me".equals(assigned)
                         ? cliente.atendenteId().equals(r.conversa().operadorId())
                                 || equipe.participantes(r.conversa().id()).contains(cliente.atendenteId())
@@ -103,6 +114,7 @@ class ConversaController {
     @PostMapping("/{id}/join")
     @Operation(summary = "Participa do atendimento (responde junto com o responsável)")
     ConversationResponse participar(ClienteAutenticado cliente, @PathVariable UUID id) {
+        exigirAcesso(cliente, id);
         equipe.participar(cliente.id(), id, cliente.atendenteId());
         return resposta(cliente, id);
     }
@@ -134,6 +146,22 @@ class ConversaController {
     record TransferRequest(UUID operatorId, UUID departmentId, String note) {
     }
 
+    private java.util.function.Predicate<br.com.archat.dominio.conversa.Conversa> visibilidade(ClienteAutenticado cliente) {
+        if (!cliente.operador()) return c -> true;
+        UUID eu = cliente.operadorId();
+        List<UUID> meus = departamentosDosOperadores.doCliente(cliente.id()).getOrDefault(eu, List.of());
+        UUID geral = departamentos.listar(cliente.id()).stream().filter(d -> d.geral()).map(d -> d.id()).findFirst().orElse(null);
+        return c -> eu.equals(c.operadorId())
+                || meus.contains(c.departamentoId() != null ? c.departamentoId() : geral)
+                || equipe.participantes(c.id()).contains(eu);
+    }
+
+    private void exigirAcesso(ClienteAutenticado cliente, UUID conversaId) {
+        if (cliente.operador() && !visibilidade(cliente).test(conversas.buscar(cliente.id(), conversaId).conversa())) {
+            throw new br.com.archat.dominio.excecao.RecursoNaoEncontradoException("Conversa");
+        }
+    }
+
     private List<Participant> participantesDe(UUID conversaId, Map<UUID, String> nomes) {
         return equipe.participantes(conversaId).stream().map(id -> new Participant(id, nomes.getOrDefault(id, "?"))).toList();
     }
@@ -147,6 +175,7 @@ class ConversaController {
     @PostMapping("/{id}/assign")
     @Operation(summary = "Assume, transfere (operatorId) ou devolve para a fila (operatorId nulo) a conversa")
     ConversationResponse atribuir(ClienteAutenticado cliente, @PathVariable UUID id, @RequestBody AssignRequest r) {
+        exigirAcesso(cliente, id);
         atendimento.atribuir(cliente.id(), id, r.operatorId(), cliente.operadorId());
         return resposta(cliente, id);
     }
@@ -174,7 +203,9 @@ class ConversaController {
     }
 
     private br.com.archat.apresentacao.dto.ConversaDtos.Attendance cicloDe(UUID conversaId) {
-        return br.com.archat.apresentacao.dto.ConversaDtos.Attendance.de(atendimento.cicloAtual(conversaId).orElse(null));
+        var ciclo = atendimento.cicloAtual(conversaId).orElse(null);
+        String protocolo = ciclo == null || protocolos == null ? null : protocolos.doAtendimento(ciclo.id()).orElse(null);
+        return br.com.archat.apresentacao.dto.ConversaDtos.Attendance.de(ciclo, protocolo);
     }
 
     @GetMapping("/summary")
@@ -268,12 +299,30 @@ class ConversaController {
     @GetMapping("/{id}")
     @Operation(summary = "Detalhes de uma conversa")
     ConversationResponse buscar(ClienteAutenticado cliente, @PathVariable UUID id) {
+        exigirAcesso(cliente, id);
         return resposta(cliente, id);
+    }
+
+    @GetMapping("/{id}/photo")
+    @Operation(summary = "Foto de perfil do WhatsApp do contato da conversa (url nula quando não tem foto)")
+    Map<String, String> foto(ClienteAutenticado cliente, @PathVariable UUID id) {
+        exigirAcesso(cliente, id);
+        var resumo = conversas.buscar(cliente.id(), id);
+        UUID contato = resumo.conversa().destinatarioId();
+        var agora = java.time.Instant.now();
+        var guardada = fotos.buscar(contato).orElse(null);
+        if (guardada != null && guardada.atualizadaEm().plus(VALIDADE_DA_FOTO).isAfter(agora) || whatsapp == null) {
+            return java.util.Collections.singletonMap("url", guardada == null ? null : guardada.url());
+        }
+        String url = whatsapp.fotoDoPerfil(cliente.id(), resumo.destinatario().telefone()).orElse(null);
+        fotos.guardar(contato, url, agora);
+        return java.util.Collections.singletonMap("url", url);
     }
 
     @GetMapping("/{id}/messages")
     @Operation(summary = "Mensagens de uma conversa, em ordem cronológica")
     List<MessageResponse> mensagens(ClienteAutenticado cliente, @PathVariable UUID id) {
+        exigirAcesso(cliente, id);
         var lista = mensagens.listar(new FiltroMensagens(cliente.id(), id, null, null));
         var pedidos = entregas.itensPorMensagem(lista.stream().map(m -> m.id()).toList());
         return lista.stream().map(m -> MessageResponse.de(m).comPedido(MessageResponse.Order.de(pedidos.get(m.id())))).toList();

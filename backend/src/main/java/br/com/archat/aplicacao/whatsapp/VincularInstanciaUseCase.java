@@ -11,12 +11,7 @@ import java.time.Clock;
 import java.util.Optional;
 import java.util.UUID;
 
-/**
- * Backoffice: vincula à empresa a instância da Z-API (ID e token) que será o número de WhatsApp dela.
- * A conexão em si (QR Code ou código) é feita depois pelo administrador da empresa.
- */
 public class VincularInstanciaUseCase {
-
     private final InstanciaWhatsAppRepositorio instancias;
     private final ClienteRepositorio clientes;
     private final UnidadeDeTrabalho unidadeDeTrabalho;

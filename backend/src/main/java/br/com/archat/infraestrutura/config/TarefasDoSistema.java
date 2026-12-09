@@ -14,11 +14,9 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
 
-/** Tarefas que não vêm de requisições: o administrador inicial e o fechamento mensal do pós-pago. */
 @Configuration
 @EnableScheduling
 class TarefasDoSistema implements ApplicationRunner {
-
     private static final Logger log = LoggerFactory.getLogger(TarefasDoSistema.class);
 
     private final GerenciarAdministradoresUseCase administradores;

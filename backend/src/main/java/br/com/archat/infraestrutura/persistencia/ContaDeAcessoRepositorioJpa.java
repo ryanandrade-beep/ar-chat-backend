@@ -11,7 +11,6 @@ import java.util.UUID;
 
 @Repository
 class ContaDeAcessoRepositorioJpa implements ContaDeAcessoRepositorio {
-
     private final ContaDeAcessoJpa jpa;
 
     ContaDeAcessoRepositorioJpa(ContaDeAcessoJpa jpa) {

@@ -13,7 +13,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class ConfiguracaoUraTest {
-
     private final UUID mercado = UUID.randomUUID();
     private final List<Departamento> setores = List.of(
             Departamento.novo(mercado, "Açougue", Instant.now()),

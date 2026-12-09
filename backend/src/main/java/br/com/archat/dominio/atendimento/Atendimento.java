@@ -8,13 +8,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 
-/**
- * Um ciclo de atendimento de uma conversa: abre quando o cliente final escreve (ou a empresa inicia),
- * muda de status conforme as mensagens e as ações da empresa, e termina ao ser finalizado.
- * Uma conversa tem vários atendimentos ao longo do tempo, mas só um aberto por vez.
- */
 public class Atendimento {
-
     public static final int TAMANHO_MAXIMO_OBSERVACAO = 500;
 
     private final UUID id;

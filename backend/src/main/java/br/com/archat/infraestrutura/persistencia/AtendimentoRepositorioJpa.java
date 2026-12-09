@@ -14,7 +14,6 @@ import java.util.UUID;
 
 @Repository
 class AtendimentoRepositorioJpa implements AtendimentoRepositorio {
-
     private final AtendimentoJpa jpa;
 
     AtendimentoRepositorioJpa(AtendimentoJpa jpa) {

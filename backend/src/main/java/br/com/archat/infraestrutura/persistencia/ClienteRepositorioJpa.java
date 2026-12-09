@@ -14,7 +14,6 @@ import java.util.UUID;
 
 @Repository
 class ClienteRepositorioJpa implements ClienteRepositorio {
-
     private final ClienteJpa jpa;
 
     ClienteRepositorioJpa(ClienteJpa jpa) {

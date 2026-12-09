@@ -13,7 +13,6 @@ import java.util.UUID;
 
 @Repository
 class CampanhaRepositorioJpa implements CampanhaRepositorio {
-
     private final CampanhaJpa jpa;
 
     CampanhaRepositorioJpa(CampanhaJpa jpa) {

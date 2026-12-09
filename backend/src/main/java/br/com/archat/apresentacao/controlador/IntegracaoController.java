@@ -22,11 +22,9 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
-/** Webhooks de saída: o responsável cadastra a URL do CRM e escolhe os eventos que quer receber. */
 @RestController
 @Tag(name = "Integrações", description = "Avisos (webhooks) enviados ao sistema da empresa: CRM, ERP, planilhas")
 class IntegracaoController {
-
     private final GerenciarIntegracaoUseCase integracao;
 
     IntegracaoController(GerenciarIntegracaoUseCase integracao) {
@@ -45,7 +43,6 @@ class IntegracaoController {
 
     record DeliveryResponse(UUID id, String event, String status, int attempts, Integer httpStatus, String response,
                             Instant createdAt, Instant sentAt, Instant nextAttemptAt, String payload) {
-
         static DeliveryResponse de(EnvioDeIntegracao e) {
             return new DeliveryResponse(e.id(), e.evento(), e.status().name().toLowerCase(), e.tentativas(), e.httpStatus(),
                     e.resposta(), e.criadoEm(), e.enviadoEm(), e.proximaTentativa(), e.payload());

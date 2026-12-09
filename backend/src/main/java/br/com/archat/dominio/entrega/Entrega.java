@@ -10,10 +10,6 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 
-/**
- * Uma entrega de pedido: o operador registra os dados ao encerrar o atendimento, o responsável da conta confirma
- * quando o pedido sai (o cliente é avisado no WhatsApp) e quando é entregue.
- */
 public class Entrega {
     public static final Set<String> FORMAS_DE_PAGAMENTO = Set.of("pix", "cartao", "dinheiro", "outro");
 

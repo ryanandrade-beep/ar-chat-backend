@@ -22,7 +22,6 @@ import java.util.UUID;
 
 @Repository
 class EntregaRepositorioJdbc implements EntregaRepositorio {
-
     private static final String COLUNAS = """
             id, cliente_id, destinatario_id, conversa_id, operador_id, nome_cliente, telefone, endereco, pedido, valor,
             pagamento, observacao, status, criada_em, saiu_em, entregue_em, cancelada_em, motivo_cancelamento,

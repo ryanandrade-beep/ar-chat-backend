@@ -13,7 +13,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class MensagemTest {
-
     private final Instant agora = Instant.now();
 
     private Mensagem nova(Prioridade prioridade) {

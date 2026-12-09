@@ -41,16 +41,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-/**
- * Os três relatórios do sistema. O período é de dias inteiros no fuso de Brasília ({@code from} 00:00 até o
- * fim de {@code to}). Com {@code format=csv}, a resposta é um arquivo para abrir no Excel; com {@code format=pdf},
- * o relatório pronto para imprimir, com o logo, a empresa, o período e os filtros aplicados.
- */
 @RestController
 @RequestMapping("/reports")
 @Tag(name = "Relatórios", description = "Atendimentos finalizados, faturamento por cliente e desempenho das campanhas")
 class RelatorioController {
-
     private final RelatorioAtendimentosUseCase atendimentos;
     private final RelatorioFaturamentoUseCase faturamento;
     private final RelatorioCampanhasUseCase campanhas;

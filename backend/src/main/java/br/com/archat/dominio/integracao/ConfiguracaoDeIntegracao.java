@@ -12,7 +12,6 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 
-/** Para onde e quais eventos a empresa quer receber. O segredo assina cada envio (HMAC-SHA256). */
 public record ConfiguracaoDeIntegracao(UUID clienteId, String url, String segredo, Set<EventoDeIntegracao> eventos,
                                        boolean ativa, Instant atualizadaEm) {
     public ConfiguracaoDeIntegracao {

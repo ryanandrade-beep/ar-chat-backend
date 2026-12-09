@@ -8,13 +8,7 @@ import br.com.archat.dominio.excecao.RegraDeNegocioException;
 import java.util.List;
 import java.util.UUID;
 
-/**
- * Conecta (via QR Code ou código pelo telefone), consulta e desconecta o número de WhatsApp da plataforma.
- * Desconectar ou conectar outro número não apaga nada: conversas, mensagens e atendimentos ficam no banco do
- * sistema e continuam visíveis; as novas mensagens seguem pelo número conectado.
- */
 public class GerenciarConexaoWhatsAppUseCase {
-
     private final ConexaoWhatsApp conexao;
 
     public GerenciarConexaoWhatsAppUseCase(ConexaoWhatsApp conexao) {

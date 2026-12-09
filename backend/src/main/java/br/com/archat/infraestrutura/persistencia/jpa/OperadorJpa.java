@@ -8,7 +8,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface OperadorJpa extends JpaRepository<OperadorEntity, UUID> {
-
     List<OperadorEntity> findAllByEmail(String email);
 
     List<OperadorEntity> findByClienteId(UUID clienteId);

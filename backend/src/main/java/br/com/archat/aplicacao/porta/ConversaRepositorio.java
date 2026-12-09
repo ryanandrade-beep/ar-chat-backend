@@ -7,7 +7,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface ConversaRepositorio {
-
     void salvar(Conversa conversa);
 
     Optional<Conversa> buscarPorId(UUID id);

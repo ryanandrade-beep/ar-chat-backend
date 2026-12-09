@@ -11,7 +11,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 
-/** Extrato do cliente (créditos, débitos, estornos e ajustes) dos últimos 90 dias, do mais recente ao mais antigo. */
 public class ConsultarExtratoUseCase {
     private static final Duration PERIODO = Duration.ofDays(90);
 

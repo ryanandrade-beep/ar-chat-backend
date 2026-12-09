@@ -15,15 +15,9 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.function.Supplier;
 
-/**
- * Catálogo e pedidos pela Z-API (somente WhatsApp Business): {@code POST /catalogs} (lista com cursor),
- * {@code POST /send-order} e {@code POST /order-status-update}. Os preços do catálogo vêm em milésimos
- * (69900 = R$ 69,90); nos envios de pedido o valor vai em reais.
- */
 @Component
 @ConditionalOnProperty(name = "archat.envio.provedor", havingValue = "zapi")
 class CatalogoWhatsAppZApi implements CatalogoWhatsApp {
-
     private final ClienteZApi zapi;
     private final InstanciasZApi instancias;
 

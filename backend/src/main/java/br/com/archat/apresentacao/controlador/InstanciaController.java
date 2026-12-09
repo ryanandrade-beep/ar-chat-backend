@@ -19,11 +19,9 @@ import org.springframework.web.bind.annotation.RestController;
 import java.time.Instant;
 import java.util.UUID;
 
-/** Backoffice: qual instância da Z-API é o WhatsApp de cada empresa. Quem conecta o número é a empresa. */
 @RestController
 @Tag(name = "Instâncias WhatsApp (backoffice)")
 class InstanciaController {
-
     private final VincularInstanciaUseCase instancias;
     private final GerenciarConexaoWhatsAppUseCase conexao;
 

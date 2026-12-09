@@ -44,15 +44,10 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-/**
- * Exportação montada por quem usa: escolhe o conjunto de dados (atendimentos, campanhas ou contatos), os
- * filtros, as colunas e o formato (CSV, Excel ou PDF). O catálogo de conjuntos e colunas vem de {@code GET /exports}.
- */
 @RestController
 @RequestMapping("/exports")
 @Tag(name = "Exportação", description = "Arquivos CSV, Excel e PDF com os filtros e as colunas escolhidos pelo dono da workspace")
 class ExportacaoController {
-
     private static final Locale BRASIL = Locale.forLanguageTag("pt-BR");
 
     private final RelatorioAtendimentosUseCase atendimentos;

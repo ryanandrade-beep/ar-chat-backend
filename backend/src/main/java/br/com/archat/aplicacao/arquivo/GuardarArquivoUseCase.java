@@ -8,9 +8,7 @@ import br.com.archat.dominio.excecao.RecursoNaoEncontradoException;
 import java.time.Clock;
 import java.util.UUID;
 
-/** Guarda o arquivo escolhido no painel e o devolve para exibição (só para a própria workspace). */
 public class GuardarArquivoUseCase {
-
     private final ArquivoRepositorio arquivos;
     private final UnidadeDeTrabalho unidadeDeTrabalho;
     private final Clock relogio;

@@ -7,27 +7,25 @@ start
 a prioridade (normal ou urgente);
 :Acionar "Enviar";
 |Sistema|
-if (Token válido e
-cliente ativo?) then (não)
+if () then ([token inválido ou cliente inativo])
   :Retornar erro 401/403;
   stop
-else (sim)
+else ([token válido e cliente ativo])
 endif
-if (Dados válidos?) then (não)
+if () then ([dados inválidos])
   :Retornar erro 422
   com os campos inválidos;
   stop
-else (sim)
+else ([dados válidos])
 endif
 :Calcular o custo
 (normal R$ 0,25 / urgente R$ 0,50);
-if (Saldo (pré-pago) ou limite
-(pós-pago) suficiente?) then (não)
+if () then ([saldo ou limite insuficiente])
   :Retornar erro 402
   (saldo insuficiente ou
   limite excedido);
   stop
-else (sim)
+else ([saldo ou limite suficiente])
 endif
 :Cobrar conforme o plano
 (debitar saldo ou somar consumo);

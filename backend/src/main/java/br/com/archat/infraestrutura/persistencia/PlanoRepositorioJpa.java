@@ -14,10 +14,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-/** Planos e assinaturas ficam juntos porque um não existe sem o outro no backoffice. */
 @Repository
 class PlanoRepositorioJpa implements PlanoRepositorio, AssinaturaRepositorio {
-
     private final PlanoJpa planos;
     private final AssinaturaJpa assinaturas;
 

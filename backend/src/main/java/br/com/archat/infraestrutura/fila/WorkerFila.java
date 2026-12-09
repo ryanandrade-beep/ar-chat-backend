@@ -19,13 +19,8 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
-/**
- * Consome a fila em threads próprias, independentes das requisições HTTP. Ao iniciar, reconstrói a fila
- * a partir do banco; ao parar, termina as mensagens em andamento.
- */
 @Component
 class WorkerFila implements SmartLifecycle {
-
     private static final Logger log = LoggerFactory.getLogger(WorkerFila.class);
     private static final Duration ESPERA_FILA_VAZIA = Duration.ofSeconds(1);
 

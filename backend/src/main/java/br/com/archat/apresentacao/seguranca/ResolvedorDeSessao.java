@@ -19,11 +19,6 @@ import org.springframework.web.method.support.ModelAndViewContainer;
 import java.util.Set;
 import java.util.UUID;
 
-/**
- * Lê o token do cabeçalho {@code Authorization: Bearer} e entrega ao controller quem está autenticado.
- * Basta o controller declarar um parâmetro {@link ClienteAutenticado}, {@link AdministradorAutenticado}
- * ou {@link UsuarioAutenticado} para a rota exigir aquele perfil.
- */
 @Component
 public class ResolvedorDeSessao implements HandlerMethodArgumentResolver {
     private static final String PREFIXO = "Bearer ";

@@ -31,12 +31,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/** Percorre a API de ponta a ponta: admin cadastra o cliente, cliente envia e o worker entrega. */
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
 class FluxoCompletoIT {
-
     @Autowired
     private MockMvc mvc;
 

@@ -14,7 +14,6 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 
 class PdfTest {
-
     @Test
     void geraPdfComVariasPaginasMesmoComValoresVazios() throws Exception {
         List<List<Object>> linhas = new ArrayList<>();

@@ -7,7 +7,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface AssinaturaRepositorio {
-
     void salvar(Assinatura assinatura);
 
     Optional<Assinatura> buscarPorCliente(UUID clienteId);

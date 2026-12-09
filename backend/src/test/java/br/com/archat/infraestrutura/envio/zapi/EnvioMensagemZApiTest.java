@@ -9,7 +9,6 @@ import org.junit.jupiter.params.provider.CsvSource;
 import static org.assertj.core.api.Assertions.assertThat;
 
 class EnvioMensagemZApiTest {
-
     @ParameterizedTest
     @CsvSource({
             "44999990000, 5544999990000",

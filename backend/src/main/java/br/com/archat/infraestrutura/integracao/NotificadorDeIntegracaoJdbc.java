@@ -14,10 +14,6 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
 
-/**
- * Monta o envelope padrão do A&R Chat e o grava como pendente, na mesma transação do fato (quem chama já está dentro
- * da unidade de trabalho). O envio acontece depois, em segundo plano. Nada do provedor de WhatsApp vai no envelope.
- */
 @Component
 class NotificadorDeIntegracaoJdbc implements NotificadorDeIntegracao {
     private static final Logger log = LoggerFactory.getLogger(NotificadorDeIntegracaoJdbc.class);

@@ -15,7 +15,6 @@ import java.util.UUID;
 @Entity
 @Table(name = "transacao")
 public class TransacaoEntity {
-
     @Id
     private UUID id;
     @Column(name = "cliente_id")

@@ -1,0 +1,46 @@
+@startuml
+!pragma layout smetana
+!include skin.iuml
+title Diagrama de Classes — Operadores, Departamentos e URA
+hide empty members
+skinparam classAttributeIconSize 0
+
+class Cliente
+class Conversa
+class Operador {
+  - id : UUID
+  - nome : String
+  - email : String
+  - senhaHash : String
+  - ativo : Boolean
+  - dono : Boolean
+  + alterar(nome, ativo) : void
+  + trocarSenha(hash) : void
+}
+class Departamento {
+  - id : UUID
+  - nome : String
+  - ativo : Boolean
+  - geral : Boolean
+  + alterar(nome, ativo) : void
+}
+class ConfiguracaoUra {
+  - ativa : Boolean
+  - mensagemBoasVindas : String
+  - mensagemPergunta : String
+  - maximoTentativas : Integer
+  - departamentoPadraoId : UUID
+  - ignorarGrupos : Boolean
+  + boasVindas(nomeContato) : String
+  + menu(departamentos) : String
+  + {static} escolha(resposta, departamentos) : Departamento
+}
+
+Cliente "1" -- "1..*" Operador : equipe >
+Cliente "1" -- "0..*" Departamento
+Cliente "1" -- "1" ConfiguracaoUra
+ConfiguracaoUra ..> Departamento : padrão / menu
+Operador "0..*" -- "0..*" Departamento : atende >
+Operador "0..1" -- "0..*" Conversa : responsável >
+Conversa "0..*" --> "0..1" Departamento
+@enduml

@@ -16,13 +16,8 @@ import java.util.Base64;
 import java.util.Optional;
 import java.util.UUID;
 
-/**
- * Token assinado com HMAC-SHA256 no formato {@code base64(perfil|id|expiracao).base64(assinatura)}.
- * Não guarda estado no servidor: qualquer alteração no conteúdo invalida a assinatura.
- */
 @Component
 class ServicoTokenHmac implements ServicoToken {
-
     private static final String ALGORITMO = "HmacSHA256";
     private static final int TAMANHO_MINIMO_SEGREDO = 32;
     private static final Base64.Encoder CODIFICADOR = Base64.getUrlEncoder().withoutPadding();

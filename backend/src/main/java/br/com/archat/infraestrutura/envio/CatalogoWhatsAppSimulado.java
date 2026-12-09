@@ -9,11 +9,9 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 
-/** Catálogo de demonstração para o modo simulado (sem Z-API): não envia nada, só registra no log. */
 @Component
 @ConditionalOnProperty(name = "archat.envio.provedor", havingValue = "simulado", matchIfMissing = true)
 class CatalogoWhatsAppSimulado implements CatalogoWhatsApp {
-
     @Override
     public PaginaDoCatalogo listar(UUID clienteId, String cursor) {
         return new PaginaDoCatalogo(true, List.of(

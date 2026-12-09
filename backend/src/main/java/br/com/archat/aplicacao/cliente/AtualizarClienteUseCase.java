@@ -8,7 +8,6 @@ import br.com.archat.dominio.excecao.RecursoNaoEncontradoException;
 import java.util.UUID;
 
 public class AtualizarClienteUseCase {
-
     private final ClienteRepositorio clientes;
     private final UnidadeDeTrabalho unidadeDeTrabalho;
 

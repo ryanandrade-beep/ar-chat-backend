@@ -43,6 +43,7 @@ import br.com.archat.aplicacao.porta.NotificadorDeIntegracao;
 import br.com.archat.aplicacao.porta.ConexaoWhatsApp;
 import br.com.archat.aplicacao.porta.EntregaRepositorio;
 import br.com.archat.aplicacao.destinatario.ImportarContatosUseCase;
+import br.com.archat.aplicacao.destinatario.CriarGrupoUseCase;
 import br.com.archat.aplicacao.mensagem.AtualizarStatusPeloCanalUseCase;
 import br.com.archat.aplicacao.mensagem.ConfirmarRecebimentoUseCase;
 import br.com.archat.aplicacao.mensagem.ConsultarMensagensUseCase;
@@ -78,6 +79,8 @@ import br.com.archat.aplicacao.porta.PlanoRepositorio;
 import br.com.archat.aplicacao.porta.ServicoToken;
 import br.com.archat.aplicacao.porta.TransacaoRepositorio;
 import br.com.archat.aplicacao.porta.UnidadeDeTrabalho;
+import br.com.archat.aplicacao.porta.Protocolos;
+import br.com.archat.aplicacao.porta.VerificadorDeWhatsApp;
 import br.com.archat.aplicacao.relatorio.PainelDoGestorUseCase;
 import br.com.archat.aplicacao.relatorio.RelatorioAtendimentosUseCase;
 import br.com.archat.aplicacao.relatorio.RelatorioCampanhasUseCase;
@@ -92,14 +95,9 @@ import org.springframework.context.annotation.Configuration;
 import java.time.Clock;
 import java.time.ZoneId;
 
-/**
- * Monta os casos de uso. Eles são classes Java puras (sem anotações do Spring); aqui cada um recebe
- * as implementações concretas das portas de que depende.
- */
 @Configuration
 @EnableConfigurationProperties(ArChatPropriedades.class)
 class CasosDeUsoConfig {
-
     @Bean
     Clock relogio() {
         return Clock.systemUTC();
@@ -189,6 +187,12 @@ class CasosDeUsoConfig {
     }
 
     @Bean
+    CriarGrupoUseCase criarGrupo(ConexaoWhatsApp conexao, DestinatarioRepositorio destinatarios,
+                                 UnidadeDeTrabalho unidadeDeTrabalho) {
+        return new CriarGrupoUseCase(conexao, destinatarios, unidadeDeTrabalho);
+    }
+
+    @Bean
     ImportarContatosUseCase importarContatos(ConexaoWhatsApp conexao, DestinatarioRepositorio destinatarios,
                                              UnidadeDeTrabalho unidadeDeTrabalho) {
         return new ImportarContatosUseCase(conexao, destinatarios, unidadeDeTrabalho);
@@ -209,8 +213,9 @@ class CasosDeUsoConfig {
     @Bean
     GerenciarDestinatariosUseCase gerenciarDestinatarios(DestinatarioRepositorio destinatarios,
                                                          MensagemRepositorio mensagens,
-                                                         UnidadeDeTrabalho unidadeDeTrabalho) {
-        return new GerenciarDestinatariosUseCase(destinatarios, mensagens, unidadeDeTrabalho);
+                                                         UnidadeDeTrabalho unidadeDeTrabalho,
+                                                         VerificadorDeWhatsApp whatsapp) {
+        return new GerenciarDestinatariosUseCase(destinatarios, mensagens, unidadeDeTrabalho, whatsapp);
     }
 
     @Bean
@@ -276,8 +281,8 @@ class CasosDeUsoConfig {
     }
 
     @Bean
-    RegistroDeAtendimento registroDeAtendimento(AtendimentoRepositorio atendimentos) {
-        return new RegistroDeAtendimento(atendimentos);
+    RegistroDeAtendimento registroDeAtendimento(AtendimentoRepositorio atendimentos, Protocolos protocolos) {
+        return new RegistroDeAtendimento(atendimentos, protocolos);
     }
 
     @Bean
@@ -353,8 +358,9 @@ class CasosDeUsoConfig {
     }
 
     @Bean
-    AtendimentoAutomatico atendimentoAutomatico(DepartamentoRepositorio departamentos, MensagemRepositorio mensagens) {
-        return new AtendimentoAutomatico(departamentos, mensagens);
+    AtendimentoAutomatico atendimentoAutomatico(DepartamentoRepositorio departamentos, MensagemRepositorio mensagens,
+                                                Protocolos protocolos) {
+        return new AtendimentoAutomatico(departamentos, mensagens, protocolos);
     }
 
     @Bean
@@ -402,9 +408,10 @@ class CasosDeUsoConfig {
                                              TransacaoRepositorio transacoes, CampanhaRepositorio campanhas,
                                              FilaMensagensEmMemoria fila, UnidadeDeTrabalho unidadeDeTrabalho,
                                              Clock relogio, PlanoDoCliente planos, EtiquetasDosContatos etiquetas,
-                                             EnvioDeCampanhas envios, LiberacoesDeMensagens liberacoes) {
+                                             EnvioDeCampanhas envios, LiberacoesDeMensagens liberacoes,
+                                             VerificadorDeWhatsApp whatsapp) {
         return new DispararCampanhaUseCase(clientes, destinatarios, conversas, mensagens, transacoes, campanhas, fila,
-                unidadeDeTrabalho, relogio, planos, etiquetas, envios, liberacoes);
+                unidadeDeTrabalho, relogio, planos, etiquetas, envios, liberacoes).comVerificador(whatsapp);
     }
 
     @Bean

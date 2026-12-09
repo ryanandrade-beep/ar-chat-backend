@@ -32,7 +32,6 @@ import java.util.UUID;
 @RestController
 @Tag(name = "Departamentos e URA", description = "Setores da workspace e atendimento automático (menu de departamentos)")
 class DepartamentoController {
-
     private final GerenciarDepartamentosUseCase departamentos;
     private final GerenciarDepartamentosDoOperadorUseCase operadoresDoDepartamento;
 
@@ -58,6 +57,9 @@ class DepartamentoController {
     DepartmentResponse criar(ClienteAutenticado cliente, @Valid @RequestBody DepartmentRequest r) {
         cliente.exigirGestor();
         var criado = departamentos.criar(cliente.id(), r.name());
+        if (Boolean.FALSE.equals(r.inIvr())) {
+            criado = departamentos.alterar(cliente.id(), criado.id(), criado.nome(), true, false);
+        }
         AuditoriaDaRequisicao.recurso("Departamento " + criado.nome());
         return DepartmentResponse.de(criado, List.of());
     }
@@ -66,7 +68,8 @@ class DepartamentoController {
     @Operation(summary = "Renomeia, ativa ou desativa um departamento (dono)")
     DepartmentResponse alterar(ClienteAutenticado cliente, @PathVariable UUID id, @Valid @RequestBody DepartmentRequest r) {
         cliente.exigirGestor();
-        var alterado = departamentos.alterar(cliente.id(), id, r.name(), r.active() == null || r.active());
+        var alterado = departamentos.alterar(cliente.id(), id, r.name(), r.active() == null || r.active(),
+                r.inIvr());
         return DepartmentResponse.de(alterado, operadoresDoDepartamento.doCliente(cliente.id()).entrySet().stream()
                 .filter(e -> e.getValue().contains(id)).map(Map.Entry::getKey).toList());
     }
@@ -92,33 +95,33 @@ class DepartamentoController {
     IvrResponse configurar(ClienteAutenticado cliente, @Valid @RequestBody IvrRequest r) {
         cliente.exigirGestor();
         return IvrResponse.de(departamentos.configurar(cliente.id(), r.active(), r.welcomeMessage(), r.questionMessage(),
-                r.maxAttempts(), r.defaultDepartmentId(), r.ignoreGroups()));
+                r.maxAttempts(), r.defaultDepartmentId(), r.ignoreGroups(), r.welcomeWithoutIvr(), r.waitingMessage()));
     }
 
-    record DepartmentRequest(@NotBlank @Size(max = 60) String name, Boolean active) {
+    record DepartmentRequest(@NotBlank @Size(max = 60) String name, Boolean active, Boolean inIvr) {
     }
 
     record DepartmentOperatorsRequest(List<UUID> operatorIds) {
     }
 
-    record DepartmentResponse(UUID id, String name, boolean active, boolean general, List<UUID> operatorIds) {
-
+    record DepartmentResponse(UUID id, String name, boolean active, boolean inIvr, boolean general,
+                              List<UUID> operatorIds) {
         static DepartmentResponse de(Departamento d, List<UUID> operadores) {
-            return new DepartmentResponse(d.id(), d.nome(), d.ativo(), d.geral(), operadores);
+            return new DepartmentResponse(d.id(), d.nome(), d.ativo(), d.naUra(), d.geral(), operadores);
         }
     }
 
     record IvrRequest(boolean active, @NotBlank @Size(max = 1000) String welcomeMessage,
                       @NotBlank @Size(max = 1000) String questionMessage, @NotNull @Min(1) @Max(10) Integer maxAttempts,
-                      UUID defaultDepartmentId, boolean ignoreGroups) {
+                      UUID defaultDepartmentId, boolean ignoreGroups, @Size(max = 1000) String welcomeWithoutIvr,
+                      @Size(max = 1000) String waitingMessage) {
     }
 
     record IvrResponse(boolean active, String welcomeMessage, String questionMessage, int maxAttempts,
-                       UUID defaultDepartmentId, boolean ignoreGroups) {
-
+                       UUID defaultDepartmentId, boolean ignoreGroups, String welcomeWithoutIvr, String waitingMessage) {
         static IvrResponse de(ConfiguracaoUra c) {
             return new IvrResponse(c.ativa(), c.mensagemBoasVindas(), c.mensagemPergunta(), c.maximoTentativas(),
-                    c.departamentoPadraoId(), c.ignorarGrupos());
+                    c.departamentoPadraoId(), c.ignorarGrupos(), c.mensagemBoasVindasSemUra(), c.mensagemEspera());
         }
     }
 }

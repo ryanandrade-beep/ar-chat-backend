@@ -40,7 +40,6 @@ import java.util.UUID;
 @RequestMapping("/clients")
 @Tag(name = "Clientes", description = "Cadastro de clientes e movimentação de créditos e limites")
 class ClienteController {
-
     private final CadastrarClienteUseCase cadastrar;
     private final AtualizarClienteUseCase atualizar;
     private final ConsultarClientesUseCase consultar;

@@ -8,7 +8,6 @@ import java.util.Objects;
 import java.util.UUID;
 
 public class Mensagem {
-
     public static final int TAMANHO_MAXIMO = 4096;
 
     private final UUID id;

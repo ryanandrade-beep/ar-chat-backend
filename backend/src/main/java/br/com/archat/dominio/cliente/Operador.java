@@ -6,12 +6,7 @@ import java.time.Instant;
 import java.util.Objects;
 import java.util.UUID;
 
-/**
- * Atendente de uma workspace (cliente). Entra com o próprio e-mail e senha, responde as conversas e pode
- * assumir ou transferir atendimentos. Quem cadastra, desativa e redefine a senha é o dono da workspace.
- */
 public class Operador {
-
     private static final java.util.regex.Pattern NOME =
             java.util.regex.Pattern.compile("^\\p{L}[\\p{L}\\p{M}0-9 '.\\-]*$");
 
@@ -52,7 +47,9 @@ public class Operador {
     }
 
     public static Operador perfilDoDono(UUID clienteId, String nome, Instant agora) {
-        Operador operador = new Operador(UUID.randomUUID(), clienteId, nome, "dono-" + clienteId + "@workspace.archat",
+        String nomeDoPerfil = nome != null && NOME.matcher(nome.strip()).matches() && nome.strip().length() >= 2
+                ? nome : "Responsável";
+        Operador operador = new Operador(UUID.randomUUID(), clienteId, nomeDoPerfil, "dono-" + clienteId + "@workspace.archat",
                 "!", true, agora);
         operador.dono = true;
         return operador;

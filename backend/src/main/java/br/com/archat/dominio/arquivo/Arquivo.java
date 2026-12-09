@@ -8,9 +8,7 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.UUID;
 
-/** Arquivo enviado pelo painel para uma mensagem. O conteúdo é guardado inteiro (até 16 MB). */
 public record Arquivo(UUID id, UUID clienteId, String nome, String tipoMime, byte[] conteudo, Instant criadoEm) {
-
     public static final int TAMANHO_MAXIMO = 16 * 1024 * 1024;
     public static final String PREFIXO_URL = "/media/";
 

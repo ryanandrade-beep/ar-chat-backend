@@ -34,13 +34,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
-/**
- * Entregas pelo WhatsApp: o operador registra o pedido ao encerrar o atendimento (ou o pedido chega pelo carrinho do
- * catálogo); o responsável da conta confirma que saiu, e o cliente recebe o aviso "a caminho" na própria conversa, e
- * depois que foi entregue, e acompanha as demais. Com o pedido nativo do WhatsApp Business, o status é atualizado no
- * cartão do pedido; sem ele, o aviso vai em texto. Os avisos ficam no histórico como mensagens automáticas e não
- * são cobrados. Se o envio falhar, a entrega muda de estado do mesmo jeito e a falha fica registrada.
- */
 public class GerenciarEntregasUseCase {
     public static final String ENDERECO_A_CONFIRMAR = "A confirmar com o cliente";
 

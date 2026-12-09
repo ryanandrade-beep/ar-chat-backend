@@ -22,10 +22,8 @@ import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** Converte as exceções das camadas internas em respostas HTTP com um corpo de erro padronizado. */
 @RestControllerAdvice
 class TratadorDeErros {
-
     private static final Logger log = LoggerFactory.getLogger(TratadorDeErros.class);
 
     @ExceptionHandler(SaldoInsuficienteException.class)

@@ -9,10 +9,6 @@ import br.com.archat.dominio.conversa.Conversa;
 
 import java.util.List;
 
-/**
- * Ao iniciar o sistema, garante que toda workspace tenha o departamento Geral e que as conversas que estavam
- * sem departamento passem a ficar nele. Pode rodar quantas vezes for preciso: só mexe no que falta.
- */
 public class GarantirDepartamentoGeralUseCase {
     private final ClienteRepositorio clientes;
     private final DepartamentoRepositorio departamentos;

@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.UUID;
 
 public class ConsultarClientesUseCase {
-
     private final ClienteRepositorio clientes;
 
     public ConsultarClientesUseCase(ClienteRepositorio clientes) {

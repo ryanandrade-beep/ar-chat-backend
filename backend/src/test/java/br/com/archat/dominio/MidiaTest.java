@@ -15,7 +15,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class MidiaTest {
-
     private final Instant agora = Instant.now();
 
     @Test

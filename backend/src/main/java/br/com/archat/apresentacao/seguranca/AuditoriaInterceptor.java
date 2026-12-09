@@ -12,10 +12,6 @@ import org.springframework.web.servlet.HandlerMapping;
 import java.util.Map;
 import java.util.UUID;
 
-/**
- * Registra na auditoria as ações de escrita que deram certo (resposta 2xx), com o autor tirado da sessão. A tabela abaixo
- * diz qual rota vira qual ação; rotas fora dela não são auditadas.
- */
 @Component
 public class AuditoriaInterceptor implements HandlerInterceptor {
     private record Regra(AcaoDeAuditoria acao, TipoDeRecurso tipo) {

@@ -20,13 +20,7 @@ import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-/**
- * Dashboard do dono da workspace: atendimentos do período, quantos estão abertos agora (e quantos aguardam
- * resposta), finalizados, tempo médio até a primeira resposta, atendimentos por dia, por operador e os 10
- * contatos que mais geram atendimento. O filtro por operador usa o responsável atual da conversa.
- */
 public class PainelDoGestorUseCase {
-
     private final AtendimentoRepositorio atendimentos;
     private final ConversaRepositorio conversas;
     private final DestinatarioRepositorio destinatarios;

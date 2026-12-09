@@ -5,12 +5,10 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import java.time.Duration;
 import java.util.List;
 
-/** Configurações da aplicação, lidas do prefixo {@code archat} (application.yml / variáveis de ambiente). */
 @ConfigurationProperties("archat")
 public record ArChatPropriedades(Token token, AdministradorInicial administradorInicial, Fila fila,
                               EnvioSimulado envioSimulado, ZApi zapi, Webhook webhook,
                               List<String> origensPermitidas) {
-
     public record Token(String segredo, Duration validade) {
     }
 

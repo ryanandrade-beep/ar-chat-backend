@@ -3,9 +3,7 @@ package br.com.archat.dominio.auditoria;
 import java.util.Arrays;
 import java.util.Optional;
 
-/** Ações que ficam registradas na trilha de auditoria da empresa: quem fez o quê e quando. */
 public enum AcaoDeAuditoria {
-
     LOGIN("auth.login", "Entrou no sistema"),
     OPERADOR_CRIADO("operator.created", "Operador cadastrado"),
     OPERADOR_ALTERADO("operator.updated", "Operador alterado"),

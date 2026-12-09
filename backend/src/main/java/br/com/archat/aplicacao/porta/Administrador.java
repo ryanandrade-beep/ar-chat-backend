@@ -6,12 +6,7 @@ import br.com.archat.dominio.excecao.RegraDeNegocioException;
 import java.util.Objects;
 import java.util.UUID;
 
-/**
- * Usuário da área administrativa. A senha só existe aqui na forma de hash. E-mail e telefone são opcionais
- * (o administrador inicial nasce sem eles) e servem de contato para recuperar o acesso.
- */
 public record Administrador(UUID id, String nome, String login, String senhaHash, String email, String telefone) {
-
     public Administrador(UUID id, String nome, String login, String senhaHash) {
         this(id, nome, login, senhaHash, null, null);
     }

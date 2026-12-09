@@ -23,13 +23,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-/**
- * Backoffice: cria e altera planos, vincula workspaces a um plano e cobra as mensalidades. A mensalidade
- * do primeiro mês é cobrada ao assinar; as seguintes, no início de cada mês. Sem saldo (pré-pago) ou limite
- * (pós-pago), a assinatura fica em atraso, mas o histórico e o envio continuam conforme o saldo.
- */
 public class GerenciarPlanosUseCase {
-
     private final PlanoRepositorio planos;
     private final AssinaturaRepositorio assinaturas;
     private final ClienteRepositorio clientes;

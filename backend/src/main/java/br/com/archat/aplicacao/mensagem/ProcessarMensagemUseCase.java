@@ -21,12 +21,7 @@ import java.time.Duration;
 import java.util.Optional;
 import java.util.UUID;
 
-/**
- * Processa uma mensagem retirada da fila: tenta enviá-la e, em caso de falha, devolve-a à fila
- * ou, esgotadas as tentativas, marca a falha e estorna o valor cobrado.
- */
 public class ProcessarMensagemUseCase {
-
     private final MensagemRepositorio mensagens;
     private final ConversaRepositorio conversas;
     private final DestinatarioRepositorio destinatarios;

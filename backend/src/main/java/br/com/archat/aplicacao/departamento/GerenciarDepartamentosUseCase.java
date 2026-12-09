@@ -12,9 +12,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 
-/** Departamentos da workspace e configuração da URA, gerenciados pelo dono. */
 public class GerenciarDepartamentosUseCase {
-
     private final DepartamentoRepositorio departamentos;
     private final UnidadeDeTrabalho unidadeDeTrabalho;
     private final Clock relogio;
@@ -55,9 +53,13 @@ public class GerenciarDepartamentosUseCase {
     }
 
     public Departamento alterar(UUID clienteId, UUID departamentoId, String nome, boolean ativo) {
+        return alterar(clienteId, departamentoId, nome, ativo, null);
+    }
+
+    public Departamento alterar(UUID clienteId, UUID departamentoId, String nome, boolean ativo, Boolean naUra) {
         return unidadeDeTrabalho.executar(() -> {
             Departamento departamento = buscar(clienteId, departamentoId);
-            departamento.alterar(nome, ativo);
+            departamento.alterar(nome, ativo, naUra == null ? departamento.naUra() : naUra);
             if (departamentos.existeComNome(clienteId, departamento.nome(), departamento.id())) {
                 throw new RegraDeNegocioException("Já existe um departamento com este nome");
             }
@@ -72,15 +74,32 @@ public class GerenciarDepartamentosUseCase {
 
     public ConfiguracaoUra configurar(UUID clienteId, boolean ativa, String boasVindas, String pergunta,
                                       int maximoTentativas, UUID departamentoPadraoId, boolean ignorarGrupos) {
+        return configurar(clienteId, ativa, boasVindas, pergunta, maximoTentativas, departamentoPadraoId, ignorarGrupos,
+                null, null, false);
+    }
+
+    public ConfiguracaoUra configurar(UUID clienteId, boolean ativa, String boasVindas, String pergunta,
+                                      int maximoTentativas, UUID departamentoPadraoId, boolean ignorarGrupos,
+                                      String boasVindasSemUra, String espera) {
+        return configurar(clienteId, ativa, boasVindas, pergunta, maximoTentativas, departamentoPadraoId, ignorarGrupos,
+                boasVindasSemUra, espera, true);
+    }
+
+    private ConfiguracaoUra configurar(UUID clienteId, boolean ativa, String boasVindas, String pergunta,
+                                       int maximoTentativas, UUID departamentoPadraoId, boolean ignorarGrupos,
+                                       String boasVindasSemUra, String espera, boolean alterarSemUra) {
         return unidadeDeTrabalho.executar(() -> {
             if (departamentoPadraoId != null) {
                 buscar(clienteId, departamentoPadraoId);
             }
-            if (ativa && listar(clienteId).stream().noneMatch(d -> d.ativo() && !d.geral())) {
-                throw new RegraDeNegocioException("Cadastre ao menos um departamento ativo antes de ligar a URA");
+            if (ativa && listar(clienteId).stream().noneMatch(Departamento::noMenuDaUra)) {
+                throw new RegraDeNegocioException("Deixe ao menos um departamento ativo no menu da URA antes de ligar a URA");
             }
             ConfiguracaoUra configuracao = configuracao(clienteId);
             configuracao.alterar(ativa, boasVindas, pergunta, maximoTentativas, departamentoPadraoId, ignorarGrupos);
+            if (alterarSemUra) {
+                configuracao.alterarSemUra(boasVindasSemUra, espera);
+            }
             departamentos.salvar(configuracao);
             return configuracao;
         });

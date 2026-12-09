@@ -11,11 +11,9 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClientException;
 
-/** Entrega a mensagem pelo WhatsApp usando a rota da Z-API do tipo da mensagem (texto, imagem, documento, áudio ou vídeo). */
 @Component
 @ConditionalOnProperty(name = "archat.envio.provedor", havingValue = "zapi")
 class EnvioMensagemZApi implements EnvioMensagemGateway {
-
     private static final Logger log = LoggerFactory.getLogger(EnvioMensagemZApi.class);
     private static final String DDI_BRASIL = "55";
 

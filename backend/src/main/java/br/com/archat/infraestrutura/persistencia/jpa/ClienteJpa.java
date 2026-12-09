@@ -14,7 +14,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface ClienteJpa extends JpaRepository<ClienteEntity, UUID> {
-
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select c from ClienteEntity c where c.id = :id")
     Optional<ClienteEntity> buscarParaAtualizacao(@Param("id") UUID id);

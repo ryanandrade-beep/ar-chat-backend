@@ -7,7 +7,6 @@ import jakarta.validation.constraints.Size;
 import java.util.UUID;
 
 public final class AdministradorDtos {
-
     private AdministradorDtos() {
     }
 
@@ -23,7 +22,6 @@ public final class AdministradorDtos {
     }
 
     public record AdminResponse(UUID id, String name, String login, String email, String phone) {
-
         public static AdminResponse de(Administrador a) {
             return new AdminResponse(a.id(), a.nome(), a.login(), a.email(), a.telefone());
         }

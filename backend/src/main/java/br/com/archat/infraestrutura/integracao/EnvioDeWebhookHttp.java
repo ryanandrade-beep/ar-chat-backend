@@ -15,14 +15,8 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.HexFormat;
 
-/**
- * POST em JSON para a URL da empresa. Cada envio leva X-ArChat-Signature = "sha256=" + HMAC-SHA256(segredo,
- * "{timestamp}.{corpo}"), mais X-ArChat-Timestamp, X-ArChat-Event e X-ArChat-Delivery. Não segue redirecionamento e
- * recusa nomes que apontam para a rede interna.
- */
 @Component
 class EnvioDeWebhookHttp implements EnvioDeWebhook {
-
     private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5))
             .followRedirects(HttpClient.Redirect.NEVER).build();
 

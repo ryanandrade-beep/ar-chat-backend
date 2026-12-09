@@ -21,7 +21,6 @@ import java.util.stream.Collectors;
 
 @Repository
 class IntegracaoRepositorioJdbc implements IntegracaoRepositorio {
-
     private static final String COLUNAS_ENVIO = "id, cliente_id, evento, payload, status, tentativas, http_status, resposta, "
             + "criado_em, enviado_em, proxima_tentativa";
 

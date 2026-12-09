@@ -13,12 +13,7 @@ import java.util.TreeSet;
 import java.util.UUID;
 import java.util.regex.Pattern;
 
-/**
- * Etiquetas dos contatos (ex.: "vip", "açougue", "bairro-centro"), usadas para filtrar o público ao criar uma
- * campanha. Ficam em minúsculas, sem espaços repetidos e só com letras, números, espaço, hífen e sublinhado.
- */
 public class GerenciarEtiquetasUseCase {
-
     public static final int MAXIMO_POR_CONTATO = 10;
     private static final Pattern VALIDA = Pattern.compile("^[\\p{L}0-9][\\p{L}\\p{M}0-9 _-]{0,29}$");
 

@@ -11,7 +11,6 @@ import java.util.UUID;
 @Entity
 @Table(name = "departamento")
 public class DepartamentoEntity {
-
     @Id
     private UUID id;
     @Column(name = "cliente_id")
@@ -21,6 +20,8 @@ public class DepartamentoEntity {
     @Column(name = "criado_em")
     private Instant criadoEm;
     private boolean geral;
+    @Column(name = "na_ura")
+    private boolean naUra = true;
 
     protected DepartamentoEntity() {
     }
@@ -34,10 +35,17 @@ public class DepartamentoEntity {
         this.criadoEm = criadoEm;
     }
 
+    public DepartamentoEntity(UUID id, UUID clienteId, String nome, boolean ativo, Instant criadoEm, boolean geral,
+                              boolean naUra) {
+        this(id, clienteId, nome, ativo, criadoEm, geral);
+        this.naUra = naUra;
+    }
+
     public UUID getId() { return id; }
     public UUID getClienteId() { return clienteId; }
     public String getNome() { return nome; }
     public boolean isAtivo() { return ativo; }
     public Instant getCriadoEm() { return criadoEm; }
     public boolean isGeral() { return geral; }
+    public boolean isNaUra() { return naUra; }
 }

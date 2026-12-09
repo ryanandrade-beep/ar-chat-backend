@@ -14,7 +14,6 @@ import java.util.UUID;
 
 @Repository
 class AuditoriaRepositorioJdbc implements AuditoriaRepositorio {
-
     private final JdbcTemplate jdbc;
 
     AuditoriaRepositorioJdbc(JdbcTemplate jdbc) {

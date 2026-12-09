@@ -12,14 +12,9 @@ import org.springframework.stereotype.Component;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/**
- * Com ARCHAT_URL_PUBLICA definida, aponta os webhooks de cada instância Z-API (a padrão e as vinculadas às empresas)
- * para este backend a cada partida. Útil com túnel temporário, cujo endereço muda a cada execução.
- */
 @Component
 @ConditionalOnProperty(name = "archat.envio.provedor", havingValue = "zapi")
 class RegistroDeWebhooksZApi implements ApplicationRunner {
-
     private static final Logger log = LoggerFactory.getLogger(RegistroDeWebhooksZApi.class);
 
     private final ClienteZApi zapi;

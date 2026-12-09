@@ -8,7 +8,6 @@ import java.util.Objects;
 import java.util.UUID;
 
 public class Conversa {
-
     private static final int TAMANHO_RESUMO = 200;
 
     private final UUID id;

@@ -12,10 +12,6 @@ import org.springframework.web.client.RestClient;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Cliente HTTP da Z-API (https://developer.z-api.io). Todas as rotas seguem
- * {@code /instances/{instancia}/token/{token}/...} com o cabeçalho {@code Client-Token}.
- */
 @Component
 @ConditionalOnProperty(name = "archat.envio.provedor", havingValue = "zapi")
 class ClienteZApi {
@@ -74,6 +70,20 @@ class ClienteZApi {
     }
 
     @SuppressWarnings("unchecked")
+    String fotoDoPerfil(Credenciais c, String telefone) {
+        Map<String, Object> resposta = http.get().uri(c.prefixo() + "/profile-picture?phone={telefone}", telefone)
+                .retrieve().body(Map.class);
+        Object link = resposta == null ? null : resposta.get("link");
+        return link instanceof String s && !s.isBlank() && !"null".equals(s) ? s : null;
+    }
+
+    Boolean telefoneExiste(Credenciais c, String telefone) {
+        RespostaTelefoneExiste resposta = http.get().uri(c.prefixo() + "/phone-exists/{telefone}", telefone)
+                .retrieve().body(RespostaTelefoneExiste.class);
+        return resposta == null ? null : resposta.exists();
+    }
+
+    @SuppressWarnings("unchecked")
     Map<String, Object> codigoPorTelefone(Credenciais c, String telefone) {
         return http.get().uri(c.prefixo() + "/phone-code/{telefone}", telefone).retrieve().body(Map.class);
     }
@@ -122,6 +132,12 @@ class ClienteZApi {
         return post(c, "/order-status-update", corpo);
     }
 
+    String criarGrupo(Credenciais c, String nome, List<String> telefones) {
+        RespostaGrupoCriado resposta = http.post().uri(c.prefixo() + "/create-group").contentType(MediaType.APPLICATION_JSON)
+                .body(new CriacaoGrupo(true, nome, telefones)).retrieve().body(RespostaGrupoCriado.class);
+        return resposta == null ? null : resposta.phone();
+    }
+
     void desconectar(Credenciais c) {
         http.get().uri(c.prefixo() + "/disconnect").retrieve().toBodilessEntity();
     }
@@ -163,7 +179,16 @@ class ClienteZApi {
     record RespostaEnvio(String zaapId, String messageId) {
     }
 
+    record RespostaTelefoneExiste(Boolean exists) {
+    }
+
     record RespostaStatus(Boolean connected, String error, Boolean smartphoneConnected) {
+    }
+
+    record CriacaoGrupo(boolean autoInvite, String groupName, List<String> phones) {
+    }
+
+    record RespostaGrupoCriado(String phone, String invitationLink) {
     }
 
     record GrupoZApi(String phone, String name, Boolean isGroup) {

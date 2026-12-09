@@ -1,0 +1,33 @@
+@startuml
+!pragma layout smetana
+!include skin.iuml
+skinparam usecase {
+  BackgroundColor<<Movimentação>> #FDEBD3
+  BorderColor<<Movimentação>> #B45309
+  BackgroundColor<<Equipe>> #F3E8FF
+  BorderColor<<Equipe>> #7C3AED
+}
+hide stereotype
+actor "Operador\n(Atendente)" as Op
+actor "Cliente\n(Empresa)" as Cli
+rectangle "A&R Chat — equipe, URA e painel" {
+  usecase "UC13 Gerenciar Operadores" <<Equipe>> as UC13
+  usecase "UC15 Configurar\nDepartamentos e URA" <<Equipe>> as UC15
+  usecase "URA: escolher departamento\n(ao receber mensagem)" <<Equipe>> as URA
+  usecase "UC17 Consultar\nPainel do Gestor" <<Equipe>> as UC17
+  usecase "UC05 Realizar Atendimento" <<Movimentação>> as UC05
+}
+Op <|-- Cli
+Op --> UC05
+Cli --> UC13
+Cli --> UC15
+Cli --> UC17
+URA ..> UC05 : <<extend>>
+UC15 ..> URA : configura
+legend right
+  <back:#FDEBD3>   </back> Movimentação (escopo principal)
+  <back:#F3E8FF>   </back> Equipe, URA e painel
+  Cliente (Empresa) também atende,
+  por isso herda o papel de Operador.
+endlegend
+@enduml

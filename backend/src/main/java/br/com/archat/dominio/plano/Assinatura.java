@@ -4,9 +4,7 @@ import java.time.Instant;
 import java.util.Objects;
 import java.util.UUID;
 
-/** Vínculo de uma workspace a um plano. Fica EM_ATRASO quando a mensalidade do mês não pôde ser cobrada. */
 public class Assinatura {
-
     public enum Situacao { ATIVA, EM_ATRASO }
 
     private final UUID clienteId;

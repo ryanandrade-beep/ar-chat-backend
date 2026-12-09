@@ -26,7 +26,6 @@ import java.util.UUID;
 
 @Repository
 class MensagemRepositorioJpa implements MensagemRepositorio {
-
     private static final List<StatusMensagem> PENDENTES = List.of(StatusMensagem.ENFILEIRADA, StatusMensagem.PROCESSANDO);
 
     private final MensagemJpa jpa;

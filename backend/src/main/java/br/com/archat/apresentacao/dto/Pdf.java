@@ -35,12 +35,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Exportação de relatórios em PDF (A4 paisagem) com o logo do A&R Chat, a empresa, o período, os filtros
- * aplicados, os indicadores e a tabela, com "Página X de Y" no rodapé.
- */
 public final class Pdf {
-
     private static final Color MARCA = new Color(0x0f, 0x8f, 0x6b);
     private static final Color MARCA_SUAVE = new Color(0xe2, 0xf4, 0xed);
     private static final Color ZEBRA = new Color(0xf6, 0xf8, 0xf7);
@@ -208,7 +203,6 @@ public final class Pdf {
     }
 
     private static final class Rodape extends PdfPageEventHelper {
-
         private final LocalDateTime geradoEm;
         private PdfTemplate total;
         private BaseFont base;

@@ -9,9 +9,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-/** Backoffice: quem é o responsável (conta de acesso) e quais são os operadores de uma workspace. */
 public class ConsultarEquipeUseCase {
-
     private final ContaDeAcessoRepositorio contas;
     private final OperadorRepositorio operadores;
 

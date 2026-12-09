@@ -15,13 +15,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 
-/**
- * Operadores da workspace, gerenciados pelo dono: cadastrar (com login próprio), alterar nome (único na empresa) e e-mail, ativar ou
- * desativar e redefinir a senha. O e-mail de login é único dentro da empresa: pode repetir o de operadores
- * de outras empresas, mas não o de outro operador nem o do responsável da própria empresa.
- */
 public class GerenciarOperadoresUseCase {
-
     private final OperadorRepositorio operadores;
     private final ContaDeAcessoRepositorio contas;
     private final CodificadorSenha codificador;

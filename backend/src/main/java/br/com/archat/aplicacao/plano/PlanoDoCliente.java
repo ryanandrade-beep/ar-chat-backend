@@ -9,12 +9,7 @@ import java.math.BigDecimal;
 import java.util.Optional;
 import java.util.UUID;
 
-/**
- * Consulta o plano da workspace: preço de cada mensagem e limite de operadores. Sem assinatura, valem os
- * preços padrão da prioridade (R$ 0,25 e R$ 0,50) e não há limite de operadores.
- */
 public class PlanoDoCliente {
-
     private final AssinaturaRepositorio assinaturas;
     private final PlanoRepositorio planos;
 

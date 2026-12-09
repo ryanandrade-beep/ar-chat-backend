@@ -7,6 +7,5 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface InstanciaWhatsAppJpa extends JpaRepository<InstanciaWhatsAppEntity, UUID> {
-
     Optional<InstanciaWhatsAppEntity> findByInstancia(String instancia);
 }

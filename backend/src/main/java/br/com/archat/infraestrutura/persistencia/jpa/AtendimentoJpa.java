@@ -10,7 +10,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface AtendimentoJpa extends JpaRepository<AtendimentoEntity, UUID> {
-
     Optional<AtendimentoEntity> findFirstByConversaIdAndStatusNotOrderByAbertoEmDesc(UUID conversaId,
                                                                                     StatusAtendimento status);
 

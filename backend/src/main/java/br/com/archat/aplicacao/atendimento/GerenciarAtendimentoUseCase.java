@@ -31,7 +31,6 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Consumer;
 
-/** Ações da empresa sobre o atendimento: colocar em espera, retomar, finalizar e marcar como lido. */
 public class GerenciarAtendimentoUseCase {
     private final ConversaRepositorio conversas;
     private final AtendimentoRepositorio atendimentos;

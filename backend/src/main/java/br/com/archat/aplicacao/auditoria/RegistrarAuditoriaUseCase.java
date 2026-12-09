@@ -15,9 +15,6 @@ import java.time.Clock;
 import java.util.Optional;
 import java.util.UUID;
 
-/**
- * Grava na trilha de auditoria. Nunca lança exceção: se não der para registrar, a ação do usuário continua valendo.
- */
 public class RegistrarAuditoriaUseCase {
     public enum TipoDeRecurso { CONVERSA, ENTREGA, OPERADOR, DEPARTAMENTO }
 

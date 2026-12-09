@@ -11,7 +11,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class DocumentoTest {
-
     @ParameterizedTest
     @CsvSource({"529.982.247-25, 52998224725, CPF", "11.222.333/0001-81, 11222333000181, CNPJ"})
     void aceitaDocumentoValidoENormaliza(String informado, String esperado, TipoDocumento tipo) {

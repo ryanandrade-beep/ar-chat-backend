@@ -7,7 +7,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface PlanoRepositorio {
-
     void salvar(Plano plano);
 
     Optional<Plano> buscarPorId(UUID id);

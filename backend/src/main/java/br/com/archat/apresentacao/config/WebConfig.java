@@ -12,7 +12,6 @@ import java.util.List;
 
 @Configuration
 class WebConfig implements WebMvcConfigurer {
-
     private final ResolvedorDeSessao resolvedorDeSessao;
     private final AuditoriaInterceptor auditoria;
     private final List<String> origensPermitidas;

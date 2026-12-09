@@ -11,7 +11,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface TransacaoJpa extends JpaRepository<TransacaoEntity, UUID> {
-
     List<TransacaoEntity> findByDataHoraGreaterThanEqualAndDataHoraLessThanOrderByDataHoraAsc(Instant de, Instant ate);
 
     List<TransacaoEntity> findByClienteIdAndDataHoraGreaterThanEqualAndDataHoraLessThanOrderByDataHoraAsc(

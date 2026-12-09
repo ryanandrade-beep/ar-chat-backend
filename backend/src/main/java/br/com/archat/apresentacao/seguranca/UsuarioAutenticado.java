@@ -5,9 +5,7 @@ import br.com.archat.aplicacao.excecao.AcessoNegadoException;
 
 import java.util.UUID;
 
-/** Parâmetro de controller que aceita cliente ou administrador. */
 public record UsuarioAutenticado(Sessao sessao) {
-
     public boolean administrador() {
         return sessao.perfil() == Sessao.Perfil.ADMINISTRADOR;
     }

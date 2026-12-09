@@ -2,9 +2,7 @@ package br.com.archat.dominio.cliente;
 
 import br.com.archat.dominio.excecao.RegraDeNegocioException;
 
-/** CPF ou CNPJ normalizado (somente dígitos) e com os dígitos verificadores conferidos. */
 public record Documento(String numero, TipoDocumento tipo) {
-
     private static final int[] PESOS_CPF = {11, 10, 9, 8, 7, 6, 5, 4, 3, 2};
     private static final int[] PESOS_CNPJ = {6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2};
 

@@ -12,7 +12,6 @@ import java.util.UUID;
 
 @Repository
 class ArquivoRepositorioJpa implements ArquivoRepositorio {
-
     private final ArquivoJpa jpa;
 
     ArquivoRepositorioJpa(ArquivoJpa jpa) {

@@ -5,7 +5,6 @@ import br.com.archat.dominio.excecao.SaldoInsuficienteException;
 import java.math.BigDecimal;
 
 final class PlanoPrePago implements PlanoPagamento {
-
     @Override
     public BigDecimal disponivel(Cliente cliente) {
         return cliente.saldo();

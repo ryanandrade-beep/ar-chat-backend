@@ -30,7 +30,6 @@ import java.util.UUID;
 import static org.assertj.core.api.Assertions.assertThat;
 
 class RelatoriosTest {
-
     private static final ZoneId BRASILIA = ZoneId.of("America/Sao_Paulo");
     private final Fakes.Clientes clientes = new Fakes.Clientes();
     private final Fakes.Transacoes transacoes = new Fakes.Transacoes();

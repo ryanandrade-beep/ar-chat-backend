@@ -3,19 +3,27 @@
 !include skin.iuml
 title Diagrama de Estados — Atendimento
 hide empty description
-[*] --> Aguardando : cliente final envia mensagem
-[*] --> EmAndamento : empresa inicia a conversa
 state "Em andamento" as EmAndamento
 state "Em espera" as EmEspera
-Aguardando --> EmAndamento : empresa responde
-EmAndamento --> Aguardando : cliente final envia mensagem
-EmAndamento --> EmEspera : empresa coloca em espera
-Aguardando --> EmEspera : empresa coloca em espera
-EmEspera --> EmAndamento : empresa retoma ou responde
-EmEspera --> Aguardando : cliente final envia mensagem
-Aguardando --> Finalizado : empresa finaliza
-EmAndamento --> Finalizado : empresa finaliza
-EmEspera --> Finalizado : empresa finaliza
+state inicio <<choice>>
+state dAguardando <<choice>>
+state dAndamento <<choice>>
+state dEspera <<choice>>
+[*] --> inicio
+inicio --> Aguardando : [cliente final iniciou]
+inicio --> EmAndamento : [empresa iniciou]
+Aguardando --> dAguardando
+dAguardando --> EmAndamento : [empresa respondeu]
+dAguardando --> EmEspera : [empresa colocou em espera]
+dAguardando --> Finalizado : [empresa finalizou]
+EmAndamento --> dAndamento
+dAndamento --> Aguardando : [cliente final enviou mensagem]
+dAndamento --> EmEspera : [empresa colocou em espera]
+dAndamento --> Finalizado : [empresa finalizou]
+EmEspera --> dEspera
+dEspera --> EmAndamento : [empresa retomou ou respondeu]
+dEspera --> Aguardando : [cliente final enviou mensagem]
+dEspera --> Finalizado : [empresa finalizou]
 Finalizado --> [*]
 note right of Finalizado
   Nova mensagem do cliente final

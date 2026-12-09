@@ -1,5 +1,6 @@
 package br.com.archat.apresentacao.controlador;
 
+import br.com.archat.aplicacao.destinatario.CriarGrupoUseCase;
 import br.com.archat.aplicacao.destinatario.GerenciarDestinatariosUseCase;
 import br.com.archat.aplicacao.destinatario.GerenciarEtiquetasUseCase;
 import br.com.archat.aplicacao.destinatario.ImportarContatosUseCase;
@@ -32,13 +33,14 @@ import java.util.UUID;
 @RequestMapping("/recipients")
 @Tag(name = "Destinatários", description = "Contatos e grupos do WhatsApp do cliente autenticado")
 class DestinatarioController {
-
     private final GerenciarDestinatariosUseCase destinatarios;
     private final ImportarContatosUseCase importar;
     private final GerenciarEtiquetasUseCase etiquetas;
+    private final CriarGrupoUseCase grupos;
 
     DestinatarioController(GerenciarDestinatariosUseCase destinatarios, ImportarContatosUseCase importar,
-                           GerenciarEtiquetasUseCase etiquetas) {
+                           GerenciarEtiquetasUseCase etiquetas, CriarGrupoUseCase grupos) {
+        this.grupos = grupos;
         this.etiquetas = etiquetas;
         this.destinatarios = destinatarios;
         this.importar = importar;
@@ -64,7 +66,6 @@ class DestinatarioController {
     }
 
     record ImportRequest(@NotEmpty List<@Valid PhoneContact> contacts) {
-
         record PhoneContact(@NotBlank String phone, String name) {
         }
     }
@@ -92,6 +93,17 @@ class DestinatarioController {
     RecipientResponse cadastrar(ClienteAutenticado cliente, @Valid @RequestBody RecipientRequest r) {
         var criado = destinatarios.cadastrar(cliente.id(), r.tipo(), r.name(), r.phone(), r.aceitaOfertas());
         return RecipientResponse.de(criado, r.tags() == null ? List.of() : etiquetas.definir(cliente.id(), criado.id(), r.tags()));
+    }
+
+    @PostMapping("/groups")
+    @ResponseStatus(HttpStatus.CREATED)
+    @Operation(summary = "Cria um grupo no WhatsApp com os contatos escolhidos e o cadastra como destinatário")
+    RecipientResponse criarGrupo(ClienteAutenticado cliente, @Valid @RequestBody NewGroupRequest r) {
+        var criado = grupos.criar(cliente.id(), r.name(), r.memberIds(), Boolean.TRUE.equals(r.acceptsMarketing()));
+        return RecipientResponse.de(criado, r.tags() == null ? List.of() : etiquetas.definir(cliente.id(), criado.id(), r.tags()));
+    }
+
+    record NewGroupRequest(@NotBlank String name, @NotEmpty List<UUID> memberIds, Boolean acceptsMarketing, List<String> tags) {
     }
 
     @GetMapping("/{id}")
