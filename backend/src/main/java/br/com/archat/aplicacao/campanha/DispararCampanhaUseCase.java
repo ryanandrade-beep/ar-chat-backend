@@ -12,6 +12,7 @@ import br.com.archat.aplicacao.porta.FilaMensagens;
 import br.com.archat.aplicacao.porta.MensagemRepositorio;
 import br.com.archat.aplicacao.porta.TransacaoRepositorio;
 import br.com.archat.aplicacao.porta.UnidadeDeTrabalho;
+import br.com.archat.aplicacao.porta.VerificadorDeWhatsApp;
 import br.com.archat.dominio.campanha.Campanha;
 import br.com.archat.dominio.cliente.Cliente;
 import br.com.archat.dominio.conversa.Conversa;
@@ -35,13 +36,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
-/**
- * Dispara a mesma mensagem para vários destinatários. A cobrança é tudo ou nada: se o saldo/limite
- * não cobre a campanha inteira, nada é cobrado nem enfileirado. Só recebem campanha os contatos
- * que aceitaram receber ofertas (LGPD).
- */
 public class DispararCampanhaUseCase {
-
     private final ClienteRepositorio clientes;
     private final DestinatarioRepositorio destinatarios;
     private final ConversaRepositorio conversas;
@@ -55,6 +50,7 @@ public class DispararCampanhaUseCase {
     private final EtiquetasDosContatos etiquetas;
     private final EnvioDeCampanhas envios;
     private final LiberacoesDeMensagens liberacoes;
+    private VerificadorDeWhatsApp whatsapp;
 
     public DispararCampanhaUseCase(ClienteRepositorio clientes, DestinatarioRepositorio destinatarios,
                                    ConversaRepositorio conversas, MensagemRepositorio mensagens,
@@ -93,13 +89,29 @@ public class DispararCampanhaUseCase {
         this.relogio = relogio;
     }
 
+    public DispararCampanhaUseCase comVerificador(VerificadorDeWhatsApp whatsapp) {
+        this.whatsapp = whatsapp;
+        return this;
+    }
+
     public CampanhaDisparada executar(Comando comando) {
         Instant agora = relogio.instant();
         validarProgramacao(comando, agora);
+        List<Destinatario> semWhatsApp = new ArrayList<>();
+        List<Destinatario> comWhatsApp = new ArrayList<>();
+        for (Destinatario d : publicoDaCampanha(comando)) {
+            boolean naoExiste = whatsapp != null && !d.grupo()
+                    && whatsapp.existe(comando.clienteId(), d.telefone()).filter(existe -> !existe).isPresent();
+            (naoExiste ? semWhatsApp : comWhatsApp).add(d);
+        }
+        if (comWhatsApp.isEmpty() && !semWhatsApp.isEmpty()) {
+            throw new RegraDeNegocioException("Nenhum contato do público tem WhatsApp: "
+                    + semWhatsApp.stream().map(Destinatario::telefone).toList());
+        }
         CampanhaDisparada disparada = unidadeDeTrabalho.executar(() -> {
             Cliente cliente = clientes.buscarPorIdParaAtualizacao(comando.clienteId())
                     .orElseThrow(() -> new RecursoNaoEncontradoException("Cliente"));
-            List<Destinatario> publico = publicoDaCampanha(comando);
+            List<Destinatario> publico = comWhatsApp;
             BigDecimal preco = comando.prioridade() == null ? null
                     : planos == null ? comando.prioridade().custo() : planos.custo(cliente.id(), comando.prioridade());
             Campanha campanha = Campanha.nova(cliente.id(), comando.nome(), comando.conteudo(), comando.midia(),
@@ -131,7 +143,7 @@ public class DispararCampanhaUseCase {
                     liberacoes.agendar(criadas.get(i).id(), liberarEm);
                 }
             }
-            return new CampanhaDisparada(campanha, paraAgora, cliente.disponivel());
+            return new CampanhaDisparada(campanha, paraAgora, cliente.disponivel(), semWhatsApp);
         });
         disparada.mensagens().forEach(m -> fila.enfileirar(m.id(), m.prioridade()));
         return disparada;
@@ -203,7 +215,6 @@ public class DispararCampanhaUseCase {
     public record Comando(UUID clienteId, String nome, String conteudo, Midia midia, Prioridade prioridade,
                           List<UUID> destinatarioIds, boolean todosQueAceitamOfertas, Instant agendadaPara,
                           int intervaloSegundos, String etiqueta) {
-
         public static final int MAXIMO_INTERVALO_SEGUNDOS = 3600;
         public static final int MAXIMO_DIAS_AGENDADOS = 90;
 
@@ -218,6 +229,10 @@ public class DispararCampanhaUseCase {
         }
     }
 
-    public record CampanhaDisparada(Campanha campanha, List<Mensagem> mensagens, BigDecimal disponivel) {
+    public record CampanhaDisparada(Campanha campanha, List<Mensagem> mensagens, BigDecimal disponivel,
+                                    List<Destinatario> semWhatsApp) {
+        public CampanhaDisparada(Campanha campanha, List<Mensagem> mensagens, BigDecimal disponivel) {
+            this(campanha, mensagens, disponivel, List.of());
+        }
     }
 }

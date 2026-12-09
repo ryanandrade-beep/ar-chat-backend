@@ -30,7 +30,6 @@ import java.util.UUID;
 @RequestMapping("/operators")
 @Tag(name = "Operadores", description = "Atendentes da workspace, cada um com login próprio (gerenciados pelo dono)")
 class OperadorController {
-
     private final GerenciarOperadoresUseCase operadores;
     private final GerenciarDepartamentosDoOperadorUseCase departamentos;
 
@@ -96,7 +95,6 @@ class OperadorController {
 
     record OperatorResponse(UUID id, String name, String email, boolean active, Instant createdAt, boolean owner,
                             List<UUID> departmentIds) {
-
         static OperatorResponse de(Operador o, List<UUID> departamentos) {
             return new OperatorResponse(o.id(), o.nome(), o.dono() ? null : o.email(), o.ativo(), o.criadoEm(), o.dono(),
                     departamentos);

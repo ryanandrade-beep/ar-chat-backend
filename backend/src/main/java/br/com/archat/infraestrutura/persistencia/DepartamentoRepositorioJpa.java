@@ -15,7 +15,6 @@ import java.util.UUID;
 
 @Repository
 class DepartamentoRepositorioJpa implements DepartamentoRepositorio {
-
     private final DepartamentoJpa departamentos;
     private final ConfiguracaoUraJpa configuracoes;
 
@@ -26,7 +25,7 @@ class DepartamentoRepositorioJpa implements DepartamentoRepositorio {
 
     @Override
     public void salvar(Departamento d) {
-        departamentos.save(new DepartamentoEntity(d.id(), d.clienteId(), d.nome(), d.ativo(), d.criadoEm(), d.geral()));
+        departamentos.save(new DepartamentoEntity(d.id(), d.clienteId(), d.nome(), d.ativo(), d.criadoEm(), d.geral(), d.naUra()));
     }
 
     @Override
@@ -58,17 +57,23 @@ class DepartamentoRepositorioJpa implements DepartamentoRepositorio {
     @Override
     public void salvar(ConfiguracaoUra c) {
         configuracoes.save(new ConfiguracaoUraEntity(c.clienteId(), c.ativa(), c.mensagemBoasVindas(), c.mensagemPergunta(),
-                c.maximoTentativas(), c.departamentoPadraoId(), c.ignorarGrupos()));
+                c.maximoTentativas(), c.departamentoPadraoId(), c.ignorarGrupos(), c.mensagemBoasVindasSemUra(), c.mensagemEspera()));
     }
 
     @Override
     public Optional<ConfiguracaoUra> buscarConfiguracao(UUID clienteId) {
-        return configuracoes.findById(clienteId).map(e -> new ConfiguracaoUra(e.getClienteId(), e.isAtiva(),
-                e.getMensagemBoasVindas(), e.getMensagemPergunta(), e.getMaximoTentativas(), e.getDepartamentoPadraoId(),
-                e.isIgnorarGrupos()));
+        return configuracoes.findById(clienteId).map(e -> {
+            ConfiguracaoUra c = new ConfiguracaoUra(e.getClienteId(), e.isAtiva(),
+                    e.getMensagemBoasVindas(), e.getMensagemPergunta(), e.getMaximoTentativas(), e.getDepartamentoPadraoId(),
+                    e.isIgnorarGrupos());
+            c.alterarSemUra(e.getMensagemBoasVindasSemUra() == null ? ConfiguracaoUra.BOAS_VINDAS_SEM_URA_PADRAO
+                    : e.getMensagemBoasVindasSemUra(), e.getMensagemEspera() == null ? ConfiguracaoUra.ESPERA_PADRAO
+                    : e.getMensagemEspera());
+            return c;
+        });
     }
 
     private static Departamento paraDominio(DepartamentoEntity e) {
-        return Departamento.reconstituir(e.getId(), e.getClienteId(), e.getNome(), e.isAtivo(), e.getCriadoEm(), e.isGeral());
+        return Departamento.reconstituir(e.getId(), e.getClienteId(), e.getNome(), e.isAtivo(), e.getCriadoEm(), e.isGeral(), e.isNaUra());
     }
 }

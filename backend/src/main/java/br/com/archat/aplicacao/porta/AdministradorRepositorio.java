@@ -5,7 +5,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface AdministradorRepositorio {
-
     void salvar(Administrador administrador);
 
     Optional<Administrador> buscarPorId(UUID id);

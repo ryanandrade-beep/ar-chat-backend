@@ -30,12 +30,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-/**
- * Webhooks da Z-API (https://developer.z-api.io/webhooks/introduction), no formato da documentação:
- * "Ao receber" (ReceivedCallback) e "Status da mensagem" (MessageStatusCallback). A Z-API não assina as
- * chamadas, então a URL carrega um segredo; sem ele, a chamada é recusada. Configure na instância:
- * https://SEU-ENDERECO/webhooks/zapi/{segredo}/received e .../status (a Z-API exige HTTPS).
- */
 @RestController
 @RequestMapping("/webhooks/zapi/{segredo}")
 @Tag(name = "Webhooks Z-API", description = "Chamados pela Z-API; não usam token, e sim o segredo na URL")
@@ -44,6 +38,8 @@ class WebhookZApiController {
 
     private final ReceberMensagemUseCase receber;
     private final AtualizarStatusPeloCanalUseCase atualizarStatus;
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private br.com.archat.aplicacao.porta.FotosDosContatos fotos;
     private final byte[] segredo;
 
     private final InstanciaWhatsAppRepositorio instancias;
@@ -68,6 +64,9 @@ class WebhookZApiController {
         }
         Instant quando = corpo.momment() == null ? null : Instant.ofEpochMilli(corpo.momment());
         UUID empresa = instancias.buscarPorInstancia(corpo.instanceId()).map(i -> i.clienteId()).orElse(null);
+        if (empresa != null && fotos != null && corpo.phone() != null) {
+            fotos.invalidar(empresa, corpo.phone());
+        }
         var pedido = corpo.pedido();
         if (pedido != null && empresa != null) {
             return pedidoDoCatalogo(empresa, corpo, pedido, quando);
@@ -154,7 +153,6 @@ class WebhookZApiController {
         record PedidoZApi(String orderId, List<ProdutoDoPedido> products) {
         }
 
-        /** O pedido chega com o preço em reais (confirmado com um pedido real: R$ 10 veio como 10); sem preço, valor zero. */
         record ProdutoDoPedido(String productId, String name, Integer quantity, BigDecimal price, BigDecimal unitPrice) {
             BigDecimal valor() {
                 BigDecimal bruto = unitPrice != null ? unitPrice : price;

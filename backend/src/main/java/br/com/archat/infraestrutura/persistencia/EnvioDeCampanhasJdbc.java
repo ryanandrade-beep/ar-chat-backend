@@ -13,7 +13,6 @@ import java.util.UUID;
 
 @Repository
 class EnvioDeCampanhasJdbc implements EnvioDeCampanhas {
-
     private final JdbcTemplate jdbc;
     private final EntityManager entityManager;
 

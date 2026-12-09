@@ -12,12 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-/**
- * Desempenho das campanhas do período: quantas mensagens chegaram ao WhatsApp, foram entregues, lidas
- * ou falharam, quanto foi estornado e quanto custou cada mensagem entregue.
- */
 public class RelatorioCampanhasUseCase {
-
     private static final BigDecimal ZERO = BigDecimal.ZERO.setScale(2);
     private static final BigDecimal CEM = BigDecimal.valueOf(100);
 
@@ -80,7 +75,6 @@ public class RelatorioCampanhasUseCase {
     }
 
     public record Filtro(Prioridade prioridade, Boolean comMidia, String busca) {
-
         public static final Filtro NENHUM = new Filtro(null, null, null);
     }
 

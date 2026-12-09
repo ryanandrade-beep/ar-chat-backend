@@ -13,7 +13,6 @@ import java.util.UUID;
 @Entity
 @Table(name = "arquivo")
 public class ArquivoEntity {
-
     @Id
     private UUID id;
     @Column(name = "cliente_id")

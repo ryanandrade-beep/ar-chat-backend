@@ -4,11 +4,9 @@ import br.com.archat.dominio.excecao.RegraDeNegocioException;
 
 import java.util.UUID;
 
-/** Avisos automáticos de entrega enviados ao cliente no WhatsApp. {nome} vira o nome do cliente. */
 public record ConfiguracaoDeEntrega(UUID clienteId, boolean avisarSaida, String mensagemSaida, boolean avisarEntregue,
                                     String mensagemEntregue, String pixChave, String pixTipo, String pixNome,
                                     boolean aceitaCartao) {
-
     public static final java.util.Set<String> TIPOS_DE_CHAVE = java.util.Set.of("cpf", "cnpj", "phone", "email", "randomKey");
 
     public static final String SAIDA_PADRAO = "Olá {nome}! Seu pedido já saiu para entrega e está a caminho. Em breve chega aí!";

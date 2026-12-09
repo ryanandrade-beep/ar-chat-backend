@@ -6,7 +6,6 @@ import java.util.Set;
 import java.util.UUID;
 
 public interface EtiquetasDosContatos {
-
     Map<UUID, List<String>> doCliente(UUID clienteId);
 
     void definir(UUID destinatarioId, List<String> etiquetas);

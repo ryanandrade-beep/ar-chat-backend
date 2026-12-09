@@ -11,7 +11,6 @@ import java.util.List;
 import java.util.UUID;
 
 public class GerenciarAdministradoresUseCase {
-
     private static final int TAMANHO_MINIMO_SENHA = 8;
 
     private final AdministradorRepositorio administradores;
@@ -24,8 +23,6 @@ public class GerenciarAdministradoresUseCase {
         this.codificador = codificador;
         this.unidadeDeTrabalho = unidadeDeTrabalho;
     }
-
-
 
     public List<Administrador> listar() {
         return administradores.listarTodos();

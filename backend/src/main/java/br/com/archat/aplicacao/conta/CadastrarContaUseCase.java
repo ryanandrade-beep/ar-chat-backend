@@ -19,12 +19,7 @@ import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 
-/**
- * Cadastro feito pela própria empresa na tela de "Criar conta": cria o cliente no plano pré-pago, sem saldo
- * (o administrador libera os créditos), e a conta de acesso com e-mail e senha. Já devolve a sessão aberta.
- */
 public class CadastrarContaUseCase {
-
     public static final String VERSAO_TERMOS = "2026-10";
 
     private final ClienteRepositorio clientes;

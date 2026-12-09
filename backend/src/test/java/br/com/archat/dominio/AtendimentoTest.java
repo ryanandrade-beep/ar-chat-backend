@@ -13,7 +13,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class AtendimentoTest {
-
     private final Instant t0 = Instant.parse("2026-10-13T12:00:00Z");
 
     private Atendimento doClienteFinal() {

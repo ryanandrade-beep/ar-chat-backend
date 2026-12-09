@@ -6,7 +6,6 @@ title Protótipo — Seleção do Canal de Atendimento
   .
   {+
     (X) <b>WhatsApp Web</b> | Conexão por QR Code (Z-API) | <color:green><b>Disponível</b></color>
-    ( ) <b>WhatsApp Business API</b> | API oficial da Meta | <color:gray><b>Em breve</b></color>
   }
   .
   { Situação: <color:green>Conectado</color> · celular online }

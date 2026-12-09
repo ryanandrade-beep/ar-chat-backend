@@ -16,13 +16,7 @@ import java.util.List;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
-/**
- * Exportação em Excel (.xlsx) sem dependências: o arquivo é um zip com os XMLs mínimos de uma planilha.
- * O cabeçalho vai em negrito com a primeira linha congelada, números ficam como números (dá para somar)
- * e as datas saem no formato dd/MM/yyyy HH:mm.
- */
 public final class Xlsx {
-
     public static final MediaType TIPO = MediaType.parseMediaType(
             "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
     private static final DateTimeFormatter DATA_HORA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");

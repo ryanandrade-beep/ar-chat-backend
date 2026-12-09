@@ -6,12 +6,7 @@ import java.net.URI;
 import java.util.Locale;
 import java.util.regex.Pattern;
 
-/**
- * Arquivo enviado ou recebido numa mensagem: um arquivo guardado pelo sistema ({@code /media/{id}}, enviado ao
- * canal em base64) ou um link público (https), como os das mídias recebidas. {@code nomeArquivo} é usado nos documentos.
- */
 public record Midia(TipoMidia tipo, String url, String nomeArquivo) {
-
     public static final int TAMANHO_MAXIMO_URL = 2048;
     private static final Pattern EXTENSAO = Pattern.compile("[a-z0-9]{1,10}");
 

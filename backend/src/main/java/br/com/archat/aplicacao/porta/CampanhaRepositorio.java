@@ -8,7 +8,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface CampanhaRepositorio {
-
     void salvar(Campanha campanha);
 
     Optional<Campanha> buscarPorId(UUID id);

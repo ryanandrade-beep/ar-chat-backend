@@ -3,7 +3,6 @@ package br.com.archat.dominio.integracao;
 import java.util.Arrays;
 import java.util.Optional;
 
-/** Eventos que a empresa pode receber no sistema dela (CRM, ERP, planilha). O código é o que vai no JSON. */
 public enum EventoDeIntegracao {
     MENSAGEM_RECEBIDA("message.received", "O cliente final mandou uma mensagem", true),
     ATENDIMENTO_INICIADO("attendance.started", "Um operador começou a atender", true),

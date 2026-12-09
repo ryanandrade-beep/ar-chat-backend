@@ -1,6 +1,5 @@
 package br.com.archat.dominio.mensagem;
 
-/** Tipos de mídia que uma mensagem pode levar além do texto. */
 public enum TipoMidia {
     IMAGEM(true),
     DOCUMENTO(true),

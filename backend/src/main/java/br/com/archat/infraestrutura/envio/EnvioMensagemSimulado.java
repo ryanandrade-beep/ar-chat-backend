@@ -9,14 +9,9 @@ import org.springframework.stereotype.Component;
 
 import java.util.concurrent.ThreadLocalRandom;
 
-/**
- * Simula um canal externo (WhatsApp/SMS): espera um tempo aleatório e falha com a taxa configurada.
- * Para integrar um canal real, basta outra implementação de {@link EnvioMensagemGateway}.
- */
 @Component
 @ConditionalOnProperty(name = "archat.envio.provedor", havingValue = "simulado", matchIfMissing = true)
 class EnvioMensagemSimulado implements EnvioMensagemGateway {
-
     private static final Logger log = LoggerFactory.getLogger(EnvioMensagemSimulado.class);
 
     private final ArChatPropriedades.EnvioSimulado configuracao;

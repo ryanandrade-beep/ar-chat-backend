@@ -5,9 +5,7 @@ import br.com.archat.dominio.excecao.RegraDeNegocioException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-/** Um produto do pedido (normalmente vindo do catálogo do WhatsApp Business). */
 public record ItemDeEntrega(String produtoId, String nome, int quantidade, BigDecimal valorUnitario, String imagem) {
-
     public ItemDeEntrega(String produtoId, String nome, int quantidade, BigDecimal valorUnitario) {
         this(produtoId, nome, quantidade, valorUnitario, null);
     }

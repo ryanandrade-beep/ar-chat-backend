@@ -14,7 +14,6 @@ import java.time.Instant;
 import java.util.UUID;
 
 public final class MensagemDtos {
-
     private MensagemDtos() {
     }
 
@@ -24,14 +23,12 @@ public final class MensagemDtos {
     }
 
     public record ContactRequest(@NotBlank String name, @NotBlank String phone) {
-
         public static ContatoCompartilhado paraDominio(ContactRequest c) {
             return c == null ? null : new ContatoCompartilhado(c.name(), c.phone());
         }
     }
 
     public record ContactResponse(String name, String phone) {
-
         public static ContactResponse de(ContatoCompartilhado c) {
             return c == null ? null : new ContactResponse(c.nome(), c.telefone());
         }
@@ -39,14 +36,12 @@ public final class MensagemDtos {
 
     public record MediaRequest(@NotBlank String type, @NotBlank @Size(max = Midia.TAMANHO_MAXIMO_URL) String url,
                                @Size(max = 255) String fileName) {
-
         public static Midia paraDominio(MediaRequest media) {
             return media == null ? null : new Midia(ApiEnums.midia(media.type()), media.url(), media.fileName());
         }
     }
 
     public record MediaResponse(String type, String url, String fileName) {
-
         public static MediaResponse de(Midia midia) {
             return midia == null ? null : new MediaResponse(ApiEnums.midia(midia.tipo()), midia.url(), midia.nomeArquivo());
         }
@@ -57,7 +52,6 @@ public final class MensagemDtos {
 
     public record SendMessageResponse(UUID id, UUID conversationId, String status, Instant timestamp,
                                       Instant estimatedDelivery, BigDecimal cost, BigDecimal currentBalance) {
-
         public static SendMessageResponse de(MensagemEnviada enviada) {
             Mensagem m = enviada.mensagem();
             return new SendMessageResponse(m.id(), m.conversaId(), ApiEnums.status(m.status()), m.criadaEm(),
@@ -72,11 +66,9 @@ public final class MensagemDtos {
                                   ContactResponse contact, UUID operatorId, boolean internal,
                                   SentBy sentBy, boolean automatic, Instant timestamp,
                                   String priority, String status, BigDecimal cost, int attempts, Instant updatedAt, Order order) {
-
         public record OrderItem(String productId, String name, int quantity, BigDecimal unitPrice, String image) {
         }
 
-        /** Pedido montado no carrinho do catálogo, para o chat mostrar o cartão "Seu pedido". */
         public record Order(java.util.List<OrderItem> items, BigDecimal total) {
             public static Order de(java.util.List<br.com.archat.dominio.entrega.ItemDeEntrega> itens) {
                 if (itens == null || itens.isEmpty()) return null;
@@ -100,7 +92,6 @@ public final class MensagemDtos {
     }
 
     public record MessageStatusResponse(UUID id, String status, int attempts, Instant updatedAt) {
-
         public static MessageStatusResponse de(Mensagem m) {
             return new MessageStatusResponse(m.id(), ApiEnums.status(m.status()), m.tentativas(), m.atualizadaEm());
         }

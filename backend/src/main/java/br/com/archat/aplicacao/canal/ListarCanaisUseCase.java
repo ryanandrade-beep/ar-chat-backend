@@ -4,12 +4,7 @@ import br.com.archat.aplicacao.porta.ConexaoWhatsApp;
 
 import java.util.List;
 
-/**
- * Canais de atendimento oferecidos. Hoje só o WhatsApp Web (via Z-API) está disponível; a API oficial
- * do WhatsApp Business aparece como "em breve".
- */
 public class ListarCanaisUseCase {
-
     public static final String WHATSAPP_WEB = "whatsapp_web";
     public static final String WHATSAPP_BUSINESS = "whatsapp_business";
 

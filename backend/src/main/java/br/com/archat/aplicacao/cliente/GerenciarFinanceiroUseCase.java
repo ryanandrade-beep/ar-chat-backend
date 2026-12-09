@@ -13,9 +13,7 @@ import java.time.Clock;
 import java.util.UUID;
 import java.util.function.Function;
 
-/** Créditos, limites e conversão de plano. Toda alteração gera uma transação no histórico. */
 public class GerenciarFinanceiroUseCase {
-
     private final ClienteRepositorio clientes;
     private final TransacaoRepositorio transacoes;
     private final UnidadeDeTrabalho unidadeDeTrabalho;

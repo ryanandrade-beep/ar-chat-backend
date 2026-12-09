@@ -27,7 +27,6 @@ import java.util.UUID;
 @RequestMapping("/admins")
 @Tag(name = "Administradores")
 class AdministradorController {
-
     private final GerenciarAdministradoresUseCase administradores;
 
     AdministradorController(GerenciarAdministradoresUseCase administradores) {

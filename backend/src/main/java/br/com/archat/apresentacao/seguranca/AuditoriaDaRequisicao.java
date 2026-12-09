@@ -4,12 +4,7 @@ import br.com.archat.dominio.auditoria.AcaoDeAuditoria;
 import org.springframework.web.context.request.RequestAttributes;
 import org.springframework.web.context.request.RequestContextHolder;
 
-/**
- * Deixa o controller complementar o registro de auditoria da requisição em curso (nome do recurso criado, detalhe ou uma
- * ação diferente da padrão da rota). O interceptor grava depois, só se a resposta for de sucesso.
- */
 public final class AuditoriaDaRequisicao {
-
     public static final String ACAO = "archat.auditoria.acao";
     public static final String RECURSO = "archat.auditoria.recurso";
     public static final String DETALHE = "archat.auditoria.detalhe";

@@ -29,7 +29,6 @@ import java.util.UUID;
 @RequestMapping("/campaigns")
 @Tag(name = "Campanhas", description = "Disparo de uma mensagem para vários contatos que aceitam ofertas")
 class CampanhaController {
-
     private final DispararCampanhaUseCase disparar;
     private final ConsultarCampanhasUseCase consultar;
 

@@ -10,7 +10,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface TransacaoRepositorio {
-
     void salvar(Transacao transacao);
 
     List<Transacao> listar(UUID clienteId, Instant de, Instant ate);

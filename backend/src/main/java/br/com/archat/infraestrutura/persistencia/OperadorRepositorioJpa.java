@@ -12,7 +12,6 @@ import java.util.UUID;
 
 @Repository
 class OperadorRepositorioJpa implements OperadorRepositorio {
-
     private final OperadorJpa jpa;
 
     OperadorRepositorioJpa(OperadorJpa jpa) {

@@ -41,15 +41,10 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-/**
- * Histórico de um atendimento (ticket): a conversa trocada entre a abertura e a finalização, com a linha do tempo
- * de espera, primeira resposta e atendimento, e a exportação dessa conversa em PDF, TXT, CSV ou Excel.
- */
 @RestController
 @RequestMapping("/attendances")
 @Tag(name = "Histórico do atendimento", description = "Conversa de um ticket e sua exportação")
 class HistoricoAtendimentoController {
-
     private static final DateTimeFormatter DATA_HORA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
     private final ConsultarHistoricoDoAtendimentoUseCase historico;

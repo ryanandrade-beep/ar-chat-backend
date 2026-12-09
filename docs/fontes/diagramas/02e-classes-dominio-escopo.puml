@@ -1,0 +1,114 @@
+@startuml
+!pragma layout smetana
+!include skin.iuml
+title Diagrama de Classes — Entidades do Domínio
+hide empty members
+skinparam classAttributeIconSize 0
+
+class Cliente {
+  - id : UUID
+  - nome : String
+  - documento : String
+  - tipoDocumento : TipoDocumento
+  - tipoPlano : TipoPlano
+  - saldo : Decimal
+  - limiteMensal : Decimal
+  - consumoMes : Decimal
+  - ativo : Boolean
+  + podeEnviar(custo : Decimal) : Boolean
+  + cobrar(custo : Decimal) : void
+  + estornar(valor : Decimal) : void
+}
+class Destinatario {
+  - id : UUID
+  - tipo : TipoDestinatario
+  - nome : String
+  - telefone : String
+  - aceitaOfertas : Boolean
+}
+class Campanha {
+  - id : UUID
+  - nome : String
+  - conteudo : String
+  - midia : Midia
+  - prioridade : Prioridade
+  - totalDestinatarios : Integer
+  - custoTotal : Decimal
+  - criadaEm : DateTime
+}
+class Conversa {
+  - id : UUID
+  - ultimaMensagem : String
+  - dataUltimaMensagem : DateTime
+  - naoLidas : Integer
+  - statusAtendimento : StatusAtendimento
+  + registrar(m : Mensagem) : void
+  + registrarRecebida(m : Mensagem) : void
+  + marcarComoLida() : void
+}
+class Mensagem {
+  - id : UUID
+  - conteudo : String
+  - midia : Midia
+  - prioridade : Prioridade
+  - status : StatusMensagem
+  - custo : Decimal
+  - tentativas : Integer
+  - idExterno : String
+  - criadaEm : DateTime
+  + iniciarProcessamento(agora) : void
+  + confirmarEnvio(idExterno, agora) : void
+  + confirmarEntrega(agora) : void
+  + confirmarLeitura(agora) : void
+  + registrarFalhaDeEnvio(maxTentativas, agora) : void
+}
+class Atendimento {
+  - id : UUID
+  - origem : OrigemAtendimento
+  - status : StatusAtendimento
+  - abertoEm : DateTime
+  - primeiraRespostaEm : DateTime
+  - finalizadoEm : DateTime
+  - mensagensEnviadas : Integer
+  - mensagensRecebidas : Integer
+  + registrarEnvio(agora) : void
+  + registrarRecebimento() : void
+  + colocarEmEspera() : void
+  + retomar() : void
+  + finalizar(agora) : void
+}
+class Midia <<valor>> {
+  - tipo : TipoMidia
+  - url : String
+  - nomeArquivo : String
+  + extensao() : String
+}
+class Transacao {
+  - id : UUID
+  - tipo : TipoTransacao
+  - valor : Decimal
+  - saldoApos : Decimal
+  - dataHora : DateTime
+}
+class Administrador {
+  - id : UUID
+  - nome : String
+  - login : String
+  - email : String
+  - telefone : String
+  - senhaHash : String
+}
+
+Cliente "1" -- "0..*" Conversa
+Cliente "1" -- "0..*" Destinatario
+Destinatario "1" -- "0..1" Conversa
+Conversa "1" *-- "0..*" Mensagem
+Conversa "1" *-- "0..*" Atendimento : ciclos >
+Cliente "1" -- "0..*" Campanha
+Campanha "0..1" -- "1..*" Mensagem : gera >
+Cliente "1" -- "0..*" Transacao
+Mensagem "1" -- "0..*" Transacao : gera >
+Administrador ..> Cliente : gerencia
+Mensagem "0..*" --> "0..1" Midia
+Campanha "0..*" --> "0..1" Midia
+@enduml

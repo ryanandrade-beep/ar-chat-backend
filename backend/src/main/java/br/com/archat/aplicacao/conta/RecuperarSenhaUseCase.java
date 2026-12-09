@@ -12,13 +12,7 @@ import java.security.SecureRandom;
 import java.time.Clock;
 import java.util.Optional;
 
-/**
- * "Esqueci minha senha": envia por e-mail ou WhatsApp um código de 6 dígitos (válido por 15 minutos) e troca a senha
- * quando o código confere. A solicitação responde igual para e-mails cadastrados ou não, para não revelar
- * quem tem conta.
- */
 public class RecuperarSenhaUseCase {
-
     private static final SecureRandom ALEATORIO = new SecureRandom();
 
     private final ContaDeAcessoRepositorio contas;

@@ -8,14 +8,9 @@ import org.springframework.stereotype.Component;
 
 import java.util.UUID;
 
-/**
- * Escolhe a instância da Z-API de cada chamada: a vinculada à empresa pelo backoffice ou, se ela não tiver
- * uma, a instância padrão da plataforma (ARCHAT_ZAPI_INSTANCIA e ARCHAT_ZAPI_TOKEN no .env).
- */
 @Component
 @ConditionalOnProperty(name = "archat.envio.provedor", havingValue = "zapi")
 class InstanciasZApi {
-
     private final InstanciaWhatsAppRepositorio instancias;
     private final ArChatPropriedades.ZApi padrao;
 

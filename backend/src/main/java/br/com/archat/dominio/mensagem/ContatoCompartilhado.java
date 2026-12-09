@@ -2,9 +2,7 @@ package br.com.archat.dominio.mensagem;
 
 import br.com.archat.dominio.excecao.RegraDeNegocioException;
 
-/** Cartão de contato enviado ou recebido no WhatsApp (rota send-contact da Z-API). */
 public record ContatoCompartilhado(String nome, String telefone) {
-
     public ContatoCompartilhado {
         nome = nome == null ? "" : nome.strip();
         telefone = telefone == null ? "" : telefone.replaceAll("\\D", "");

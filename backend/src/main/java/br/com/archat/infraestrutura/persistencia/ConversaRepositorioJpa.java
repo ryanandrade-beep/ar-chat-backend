@@ -13,7 +13,6 @@ import java.util.UUID;
 
 @Repository
 class ConversaRepositorioJpa implements ConversaRepositorio {
-
     private final ConversaJpa jpa;
     private final DepartamentoRepositorio departamentos;
 

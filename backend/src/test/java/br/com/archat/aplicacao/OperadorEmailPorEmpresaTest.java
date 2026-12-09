@@ -19,7 +19,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class OperadorEmailPorEmpresaTest {
-
     private final Clock relogio = Clock.fixed(Instant.parse("2026-10-13T12:00:00Z"), ZoneOffset.UTC);
     private final CodificadorSenha codificador = new CodificadorSenha() {
         public String codificar(String senha) { return "h:" + senha; }

@@ -10,9 +10,7 @@ import java.time.Clock;
 import java.time.Instant;
 import java.util.Map;
 
-/** Monitoramento: situação atual da fila e indicadores de processamento desde a inicialização. */
 public class MonitorarFilaUseCase {
-
     private final FilaMensagens fila;
     private final MetricasFila metricas;
     private final MensagemRepositorio mensagens;

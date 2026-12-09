@@ -20,7 +20,6 @@ import java.util.regex.Pattern;
 @Component
 @ConditionalOnProperty(name = "archat.envio.provedor", havingValue = "zapi")
 class ConexaoWhatsAppZApi implements ConexaoWhatsApp {
-
     private static final Pattern ERRO_ZAPI = Pattern.compile("\"(?:error|message)\"\\s*:\\s*\"([^\"]+)\"");
 
     private final ClienteZApi zapi;
@@ -68,6 +67,26 @@ class ConexaoWhatsAppZApi implements ConexaoWhatsApp {
             zapi.lerMensagem(instancias.da(clienteId), EnvioMensagemZApi.comDdi(telefoneOuGrupo), idExterno);
             return null;
         });
+    }
+
+    @Override
+    public java.util.Optional<String> fotoDoPerfil(UUID clienteId, String telefoneOuGrupo) {
+        try {
+            return java.util.Optional.ofNullable(chamar(() -> zapi.fotoDoPerfil(instancias.da(clienteId),
+                    EnvioMensagemZApi.comDdi(telefoneOuGrupo))));
+        } catch (RuntimeException e) {
+            return java.util.Optional.empty();
+        }
+    }
+
+    @Override
+    public String criarGrupo(UUID clienteId, String nome, List<String> telefones) {
+        String id = chamar(() -> zapi.criarGrupo(instancias.da(clienteId), nome,
+                telefones.stream().map(EnvioMensagemZApi::comDdi).toList()));
+        if (id == null || id.isBlank()) {
+            throw new CanalIndisponivelException("A Z-API não devolveu o ID do grupo criado");
+        }
+        return id.endsWith("-group") ? id : id + "-group";
     }
 
     @Override

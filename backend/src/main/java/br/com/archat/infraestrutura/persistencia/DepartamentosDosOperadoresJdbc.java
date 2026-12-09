@@ -13,7 +13,6 @@ import java.util.UUID;
 
 @Repository
 class DepartamentosDosOperadoresJdbc implements DepartamentosDosOperadores {
-
     private final JdbcTemplate jdbc;
     private final EntityManager entityManager;
 

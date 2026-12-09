@@ -6,7 +6,6 @@ import java.time.Instant;
 import java.util.UUID;
 
 public final class ConversaDtos {
-
     private ConversaDtos() {
     }
 
@@ -15,7 +14,6 @@ public final class ConversaDtos {
                                        Instant lastMessageTime, int unreadCount, UUID operatorId,
                                        String operatorName, UUID departmentId, String departmentName,
                                        boolean waitingIvr, java.util.List<Participant> participants, Attendance attendance) {
-
         public static ConversationResponse de(ResumoConversa resumo) {
             return de(resumo, java.util.Map.of(), java.util.Map.of(), java.util.List.of(), null);
         }
@@ -36,10 +34,15 @@ public final class ConversaDtos {
     public record Participant(UUID id, String name) {
     }
 
-    public record Attendance(Instant openedAt, Instant startedAt, Instant firstResponseAt, Instant finishedAt) {
-
+    public record Attendance(Instant openedAt, Instant startedAt, Instant firstResponseAt, Instant finishedAt,
+                             String protocol) {
         public static Attendance de(br.com.archat.dominio.atendimento.Atendimento a) {
-            return a == null ? null : new Attendance(a.abertoEm(), a.iniciadoEm(), a.primeiraRespostaEm(), a.finalizadoEm());
+            return de(a, null);
+        }
+
+        public static Attendance de(br.com.archat.dominio.atendimento.Atendimento a, String protocolo) {
+            return a == null ? null : new Attendance(a.abertoEm(), a.iniciadoEm(), a.primeiraRespostaEm(), a.finalizadoEm(),
+                    protocolo);
         }
     }
 }

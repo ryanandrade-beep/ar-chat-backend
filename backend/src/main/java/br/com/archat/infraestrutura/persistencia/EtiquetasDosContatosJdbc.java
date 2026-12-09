@@ -14,7 +14,6 @@ import java.util.UUID;
 
 @Repository
 class EtiquetasDosContatosJdbc implements EtiquetasDosContatos {
-
     private final JdbcTemplate jdbc;
 
     EtiquetasDosContatosJdbc(JdbcTemplate jdbc) {

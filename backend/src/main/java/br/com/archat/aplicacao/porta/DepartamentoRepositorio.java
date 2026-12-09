@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-/** Departamentos e a configuração da URA de cada workspace. */
 public interface DepartamentoRepositorio {
     void salvar(Departamento departamento);
 

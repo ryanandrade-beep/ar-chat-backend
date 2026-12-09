@@ -11,7 +11,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class ContaDeAcessoTest {
-
     private final Instant agora = Instant.parse("2026-10-13T12:00:00Z");
 
     private ContaDeAcesso conta() {

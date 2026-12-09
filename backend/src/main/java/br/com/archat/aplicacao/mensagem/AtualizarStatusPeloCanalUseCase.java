@@ -8,12 +8,7 @@ import br.com.archat.dominio.mensagem.StatusMensagem;
 import java.time.Clock;
 import java.util.Collection;
 
-/**
- * Aplica os avisos de entrega e leitura que o canal manda (webhook de status). Avisos repetidos,
- * fora de ordem ou de mensagens que não são nossas são ignorados.
- */
 public class AtualizarStatusPeloCanalUseCase {
-
     public enum AvisoDoCanal {
         ENTREGUE,
         LIDA

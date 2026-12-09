@@ -34,7 +34,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class CampanhaProgramadaTest {
-
     private final Instant inicio = Instant.parse("2026-10-09T12:00:00Z");
     private Instant agora = inicio;
     private final Clock relogio = new Clock() {

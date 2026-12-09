@@ -33,14 +33,9 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 
-/**
- * Entregas pelo WhatsApp e catálogo. O operador registra a entrega ao encerrar o atendimento; o responsável da conta
- * acompanha, confirma que saiu (o cliente é avisado), que foi entregue, cancela e configura os avisos e o Pix.
- */
 @RestController
 @Tag(name = "Entregas", description = "Entregas de pedidos, avisos ao cliente pelo WhatsApp e catálogo de produtos")
 class EntregaController {
-
     private final GerenciarEntregasUseCase entregas;
     private final GerenciarOperadoresUseCase operadores;
     private final CatalogoWhatsApp catalogo;
@@ -82,7 +77,6 @@ class EntregaController {
 
     record SettingsResponse(boolean notifyDeparture, String departureMessage, boolean notifyDelivered, String deliveredMessage,
                             String pixKey, String pixKeyType, String pixName, boolean acceptCard) {
-
         static SettingsResponse de(ConfiguracaoDeEntrega c) {
             return new SettingsResponse(c.avisarSaida(), c.mensagemSaida(), c.avisarEntregue(), c.mensagemEntregue(),
                     c.pixChave(), c.pixTipo(), c.pixNome(), c.aceitaCartao());

@@ -10,7 +10,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class ConfiguracaoDeIntegracaoTest {
-
     @Test
     void aceitaApenasHttpsPublico() {
         assertThat(ConfiguracaoDeIntegracao.validarUrl(" https://crm.exemplo.com/webhooks/archat ")).isEqualTo("https://crm.exemplo.com/webhooks/archat");

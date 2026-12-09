@@ -10,7 +10,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-/** Consulta da trilha de auditoria pelo suporte (backoffice): de uma empresa ou de todas. */
 public class ConsultarAuditoriaUseCase {
     public static final int LIMITE_PADRAO = 200;
     public static final int LIMITE_MAXIMO = 1000;

@@ -2,7 +2,6 @@ package br.com.archat.dominio.mensagem;
 
 import java.util.Set;
 
-/** Estados do ciclo de vida de uma mensagem e as transições permitidas entre eles. */
 public enum StatusMensagem {
     ENFILEIRADA,
     PROCESSANDO,

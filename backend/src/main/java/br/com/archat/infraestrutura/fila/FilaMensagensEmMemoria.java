@@ -10,12 +10,7 @@ import java.util.UUID;
 import java.util.concurrent.locks.Condition;
 import java.util.concurrent.locks.ReentrantLock;
 
-/**
- * Torna a {@link FilaPrioridade} do domínio segura para várias threads: produtores (requisições HTTP)
- * enfileiram e os workers aguardam a próxima mensagem sem ficar consultando em laço.
- */
 public class FilaMensagensEmMemoria implements FilaMensagens {
-
     private final FilaPrioridade<UUID> fila;
     private final ReentrantLock trava = new ReentrantLock();
     private final Condition naoVazia = trava.newCondition();

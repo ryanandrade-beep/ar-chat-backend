@@ -11,12 +11,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 
-/**
- * Exportação de relatórios em CSV no formato que o Excel em português abre direto:
- * separador ";", vírgula decimal e UTF-8 com BOM (acentos corretos).
- */
 public final class Csv {
-
     private static final String BOM = "﻿";
 
     private Csv() {

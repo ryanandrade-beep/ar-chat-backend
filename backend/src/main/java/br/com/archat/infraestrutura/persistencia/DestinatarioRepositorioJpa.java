@@ -13,7 +13,6 @@ import java.util.UUID;
 
 @Repository
 class DestinatarioRepositorioJpa implements DestinatarioRepositorio {
-
     private final DestinatarioJpa jpa;
 
     DestinatarioRepositorioJpa(DestinatarioJpa jpa) {

@@ -9,13 +9,7 @@ import br.com.archat.dominio.mensagem.Mensagem;
 import java.time.Clock;
 import java.util.List;
 
-/**
- * A fila vive em memória; ao iniciar o sistema, ela é reconstruída a partir das mensagens
- * que ficaram pendentes no banco, na ordem de chegada. As que aguardam o horário de uma campanha agendada
- * continuam retidas até o horário.
- */
 public class RecuperarFilaUseCase {
-
     private final MensagemRepositorio mensagens;
     private final FilaMensagens fila;
     private final UnidadeDeTrabalho unidadeDeTrabalho;

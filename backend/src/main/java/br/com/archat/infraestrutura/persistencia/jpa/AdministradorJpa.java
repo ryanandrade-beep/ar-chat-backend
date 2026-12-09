@@ -8,7 +8,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface AdministradorJpa extends JpaRepository<AdministradorEntity, UUID> {
-
     Optional<AdministradorEntity> findByLogin(String login);
 
     List<AdministradorEntity> findAllByOrderByNomeAsc();

@@ -9,9 +9,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/** Monta os blocos de dados dos eventos, sempre no formato do A&R Chat (nada do provedor de WhatsApp). */
 public final class DadosDosEventos {
-
     private DadosDosEventos() {
     }
 

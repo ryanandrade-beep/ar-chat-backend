@@ -12,7 +12,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface MensagemRepositorio {
-
     void salvar(Mensagem mensagem);
 
     Optional<Mensagem> buscarPorId(UUID id);

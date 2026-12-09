@@ -6,14 +6,8 @@ import java.util.Objects;
 import java.util.UUID;
 import java.util.regex.Pattern;
 
-/**
- * Quem recebe as mensagens de um cliente: um contato (telefone) ou um grupo do WhatsApp (ID do grupo,
- * guardado no mesmo campo {@code telefone}, que é o endereço de envio). {@code aceitaOfertas} registra
- * o consentimento (LGPD) para receber campanhas.
- */
 public record Destinatario(UUID id, UUID clienteId, TipoDestinatario tipo, String nome, String telefone,
                            boolean aceitaOfertas) {
-
     private static final Pattern ID_GRUPO = Pattern.compile("\\d{10,25}-group|\\d{10,15}-\\d{6,12}");
 
     public Destinatario {

@@ -28,7 +28,6 @@ import java.util.UUID;
 @RestController
 @Tag(name = "Arquivos", description = "Upload de arquivos do computador para enviar no chat (até 16 MB)")
 class ArquivoController {
-
     private final GuardarArquivoUseCase arquivos;
 
     ArquivoController(GuardarArquivoUseCase arquivos) {

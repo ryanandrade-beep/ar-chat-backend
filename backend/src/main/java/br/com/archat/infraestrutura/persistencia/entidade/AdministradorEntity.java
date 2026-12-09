@@ -10,7 +10,6 @@ import java.util.UUID;
 @Entity
 @Table(name = "administrador")
 public class AdministradorEntity {
-
     @Id
     private UUID id;
     private String nome;

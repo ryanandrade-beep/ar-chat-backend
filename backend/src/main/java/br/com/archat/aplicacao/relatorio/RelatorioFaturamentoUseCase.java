@@ -22,12 +22,7 @@ import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-/**
- * Faturamento da plataforma no período, por cliente, do que mais gerou receita para o que menos gerou.
- * Receita líquida = valor debitado pelas mensagens − valor estornado por falhas.
- */
 public class RelatorioFaturamentoUseCase {
-
     private static final BigDecimal ZERO = BigDecimal.ZERO.setScale(2);
     private static final BigDecimal CEM = BigDecimal.valueOf(100);
 
@@ -106,14 +101,12 @@ public class RelatorioFaturamentoUseCase {
     }
 
     public record Filtro(TipoPlano plano, String busca) {
-
         public static final Filtro NENHUM = new Filtro(null, null);
     }
 
     private record LinhaSemParticipacao(UUID clienteId, String nome, TipoPlano tipoPlano, long mensagens,
                                         long urgentes, BigDecimal percentualUrgentes, BigDecimal receitaBruta,
                                         BigDecimal estornos, BigDecimal receitaLiquida, BigDecimal ticketMedio) {
-
         FaturamentoDoCliente comParticipacao(BigDecimal participacao) {
             return new FaturamentoDoCliente(clienteId, nome, tipoPlano, mensagens, urgentes, percentualUrgentes,
                     receitaBruta, estornos, receitaLiquida, ticketMedio, participacao);

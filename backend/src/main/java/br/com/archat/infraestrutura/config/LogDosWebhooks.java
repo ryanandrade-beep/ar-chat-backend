@@ -20,15 +20,9 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 
-/**
- * Registra no log cada chamada recebida em {@code /webhooks/**}: método, caminho (com o segredo da URL oculto),
- * tipo de conteúdo, status da resposta e o corpo (até 3000 caracteres). O corpo é lido antes de tudo, então aparece
- * mesmo quando a requisição é recusada. Serve para saber se a Z-API está chamando o sistema e o que ela envia.
- */
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE)
 class LogDosWebhooks extends OncePerRequestFilter {
-
     private static final Logger log = LoggerFactory.getLogger(LogDosWebhooks.class);
     private static final int LIMITE = 3000;
 
@@ -54,7 +48,6 @@ class LogDosWebhooks extends OncePerRequestFilter {
     }
 
     private static final class CorpoEmMemoria extends HttpServletRequestWrapper {
-
         private final byte[] corpo;
 
         CorpoEmMemoria(HttpServletRequest request, byte[] corpo) {

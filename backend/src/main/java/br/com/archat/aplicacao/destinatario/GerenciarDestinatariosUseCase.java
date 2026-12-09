@@ -3,6 +3,7 @@ package br.com.archat.aplicacao.destinatario;
 import br.com.archat.aplicacao.porta.DestinatarioRepositorio;
 import br.com.archat.aplicacao.porta.MensagemRepositorio;
 import br.com.archat.aplicacao.porta.UnidadeDeTrabalho;
+import br.com.archat.aplicacao.porta.VerificadorDeWhatsApp;
 import br.com.archat.dominio.conversa.Destinatario;
 import br.com.archat.dominio.conversa.TipoDestinatario;
 import br.com.archat.dominio.excecao.RecursoNaoEncontradoException;
@@ -11,15 +12,20 @@ import br.com.archat.dominio.excecao.RegraDeNegocioException;
 import java.util.List;
 import java.util.UUID;
 
-/** Cadastro dos contatos de um cliente. Cada cliente só enxerga e altera os próprios contatos. */
 public class GerenciarDestinatariosUseCase {
-
     private final DestinatarioRepositorio destinatarios;
     private final MensagemRepositorio mensagens;
     private final UnidadeDeTrabalho unidadeDeTrabalho;
+    private final VerificadorDeWhatsApp whatsapp;
 
     public GerenciarDestinatariosUseCase(DestinatarioRepositorio destinatarios, MensagemRepositorio mensagens,
                                          UnidadeDeTrabalho unidadeDeTrabalho) {
+        this(destinatarios, mensagens, unidadeDeTrabalho, null);
+    }
+
+    public GerenciarDestinatariosUseCase(DestinatarioRepositorio destinatarios, MensagemRepositorio mensagens,
+                                         UnidadeDeTrabalho unidadeDeTrabalho, VerificadorDeWhatsApp whatsapp) {
+        this.whatsapp = whatsapp;
         this.destinatarios = destinatarios;
         this.mensagens = mensagens;
         this.unidadeDeTrabalho = unidadeDeTrabalho;
@@ -36,6 +42,7 @@ public class GerenciarDestinatariosUseCase {
     public Destinatario cadastrar(UUID clienteId, TipoDestinatario tipo, String nome, String telefone,
                                   boolean aceitaOfertas) {
         Destinatario destinatario = Destinatario.novo(clienteId, tipo, nome, telefone, aceitaOfertas);
+        garantirQueTemWhatsApp(destinatario);
         return unidadeDeTrabalho.executar(() -> {
             garantirTelefoneLivre(destinatario);
             destinatarios.salvar(destinatario);
@@ -46,7 +53,12 @@ public class GerenciarDestinatariosUseCase {
     public Destinatario alterar(UUID clienteId, UUID destinatarioId, TipoDestinatario tipo, String nome,
                                 String telefone, boolean aceitaOfertas) {
         return unidadeDeTrabalho.executar(() -> {
-            Destinatario alterado = doCliente(clienteId, destinatarioId).alterar(tipo, nome, telefone, aceitaOfertas);
+            Destinatario atual = doCliente(clienteId, destinatarioId);
+            String telefoneAnterior = atual.telefone();
+            Destinatario alterado = atual.alterar(tipo, nome, telefone, aceitaOfertas);
+            if (!alterado.telefone().equals(telefoneAnterior)) {
+                garantirQueTemWhatsApp(alterado);
+            }
             garantirTelefoneLivre(alterado);
             destinatarios.salvar(alterado);
             return alterado;
@@ -61,6 +73,15 @@ public class GerenciarDestinatariosUseCase {
             }
             destinatarios.excluir(destinatario.id());
         });
+    }
+
+    private void garantirQueTemWhatsApp(Destinatario destinatario) {
+        if (whatsapp == null || destinatario.grupo()) {
+            return;
+        }
+        if (whatsapp.existe(destinatario.clienteId(), destinatario.telefone()).filter(existe -> !existe).isPresent()) {
+            throw new RegraDeNegocioException("O número " + destinatario.telefone() + " não tem WhatsApp");
+        }
     }
 
     private Destinatario doCliente(UUID clienteId, UUID destinatarioId) {

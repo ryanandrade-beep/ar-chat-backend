@@ -5,13 +5,7 @@ import br.com.archat.aplicacao.excecao.AcessoNegadoException;
 import java.util.UUID;
 import java.util.function.Supplier;
 
-/**
- * Parâmetro de controller que exige alguém de uma workspace: o dono ({@code operadorId} nulo) ou um operador.
- * {@code id} é sempre o cliente (workspace), para as rotas de atendimento servirem aos dois.
- * {@link #atendenteId()} é quem atende: o próprio operador ou o perfil de atendente do dono.
- */
 public record ClienteAutenticado(UUID id, UUID operadorId, Supplier<UUID> perfilDoDono) {
-
     public ClienteAutenticado(UUID id) {
         this(id, null, () -> null);
     }

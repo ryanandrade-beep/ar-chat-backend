@@ -10,10 +10,8 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
 
-/** Tabela de ligação simples (conversa × operador), acessada direto por SQL. */
 @Repository
 class ParticipanteRepositorioJdbc implements ParticipanteRepositorio {
-
     private final JdbcClient jdbc;
 
     ParticipanteRepositorioJdbc(JdbcClient jdbc) {

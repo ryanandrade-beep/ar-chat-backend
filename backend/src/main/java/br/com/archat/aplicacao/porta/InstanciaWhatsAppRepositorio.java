@@ -6,7 +6,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface InstanciaWhatsAppRepositorio {
-
     void salvar(InstanciaWhatsApp instancia);
 
     Optional<InstanciaWhatsApp> buscarPorCliente(UUID clienteId);

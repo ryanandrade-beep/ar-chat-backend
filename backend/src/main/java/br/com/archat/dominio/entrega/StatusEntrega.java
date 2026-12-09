@@ -2,7 +2,6 @@ package br.com.archat.dominio.entrega;
 
 import java.util.Set;
 
-/** Estados de uma entrega: registrada pelo operador, saiu, entregue ou cancelada. */
 public enum StatusEntrega {
     AGUARDANDO,
     A_CAMINHO,

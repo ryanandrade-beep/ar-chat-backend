@@ -3,12 +3,7 @@ package br.com.archat.aplicacao.porta;
 import java.util.List;
 import java.util.UUID;
 
-/**
- * Conexão do WhatsApp de cada empresa. {@code clienteId} identifica a empresa (a instância dela na Z-API);
- * nulo usa a instância da própria plataforma (ex.: código de recuperação de senha).
- */
 public interface ConexaoWhatsApp {
-
     SituacaoConexao situacao(UUID clienteId);
 
     String qrCode(UUID clienteId);
@@ -16,6 +11,14 @@ public interface ConexaoWhatsApp {
     String codigoPorTelefone(UUID clienteId, String telefone);
 
     void marcarComoLida(UUID clienteId, String telefoneOuGrupo, String idExterno);
+
+    default java.util.Optional<String> fotoDoPerfil(UUID clienteId, String telefoneOuGrupo) {
+        return java.util.Optional.empty();
+    }
+
+    default String criarGrupo(UUID clienteId, String nome, List<String> telefones) {
+        throw new br.com.archat.dominio.excecao.RegraDeNegocioException("Este canal não permite criar grupos");
+    }
 
     void enviarAvisoDoSistema(UUID clienteId, String telefone, String texto);
 

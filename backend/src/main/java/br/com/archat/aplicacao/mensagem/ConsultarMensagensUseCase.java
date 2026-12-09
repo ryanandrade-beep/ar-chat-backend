@@ -10,7 +10,6 @@ import java.util.List;
 import java.util.UUID;
 
 public class ConsultarMensagensUseCase {
-
     private final MensagemRepositorio mensagens;
     private final ConversaRepositorio conversas;
 

@@ -15,7 +15,6 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 public class ConsultarConversasUseCase {
-
     private final ConversaRepositorio conversas;
     private final DestinatarioRepositorio destinatarios;
 

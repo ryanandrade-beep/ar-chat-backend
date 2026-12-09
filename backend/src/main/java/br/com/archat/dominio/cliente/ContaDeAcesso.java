@@ -9,12 +9,7 @@ import java.util.Objects;
 import java.util.UUID;
 import java.util.regex.Pattern;
 
-/**
- * Dados de acesso do cliente ao painel: e-mail, telefone de contato, senha (só o hash) e o aceite dos termos.
- * Também guarda o código temporário de recuperação de senha (só o hash), com validade e limite de tentativas.
- */
 public class ContaDeAcesso {
-
     public static final int TAMANHO_MINIMO_SENHA = 8;
     public static final Duration VALIDADE_CODIGO = Duration.ofMinutes(15);
     public static final int MAXIMO_TENTATIVAS_CODIGO = 5;

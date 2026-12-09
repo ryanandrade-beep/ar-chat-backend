@@ -17,11 +17,9 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 
-/** Trilha de auditoria para o suporte: quem fez o quê e quando em cada workspace. Só o backoffice consulta. */
 @RestController
 @Tag(name = "Auditoria", description = "Registro de quem fez cada ação importante nas workspaces (suporte)")
 class AuditoriaController {
-
     private final ConsultarAuditoriaUseCase auditoria;
     private final ZoneId fuso;
 
@@ -32,7 +30,6 @@ class AuditoriaController {
 
     record AuditEntry(UUID id, UUID clientId, String clientName, UUID authorId, String authorName, String action,
                       String actionLabel, String resource, String detail, Instant createdAt) {
-
         static AuditEntry de(ConsultarAuditoriaUseCase.Entrada e) {
             var r = e.registro();
             String rotulo = AcaoDeAuditoria.porCodigo(r.acao()).map(AcaoDeAuditoria::descricao).orElse(r.acao());

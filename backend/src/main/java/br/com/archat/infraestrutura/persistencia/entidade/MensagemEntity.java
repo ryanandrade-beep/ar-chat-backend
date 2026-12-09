@@ -20,7 +20,6 @@ import java.util.UUID;
 @Entity
 @Table(name = "mensagem")
 public class MensagemEntity {
-
     @Id
     private UUID id;
     @Column(name = "conversa_id")

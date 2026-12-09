@@ -30,7 +30,6 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 
 class AtendimentoUseCasesTest {
-
     private final Clock relogio = Clock.fixed(Instant.parse("2026-10-13T12:00:00Z"), ZoneOffset.UTC);
     private final Fakes.Clientes clientes = new Fakes.Clientes();
     private final Fakes.Destinatarios destinatarios = new Fakes.Destinatarios();

@@ -9,12 +9,7 @@ import java.time.Instant;
 import java.util.Objects;
 import java.util.UUID;
 
-/**
- * Plano comercial criado pelo backoffice: mensalidade, quantidade de operadores incluída e preço de cada
- * mensagem (normal e urgente). A cobrança continua por mensagem; a mensalidade é cobrada uma vez por mês.
- */
 public class Plano {
-
     private final UUID id;
     private String nome;
     private BigDecimal mensalidade;

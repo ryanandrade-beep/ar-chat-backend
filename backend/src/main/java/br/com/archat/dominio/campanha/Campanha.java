@@ -10,13 +10,8 @@ import java.time.Instant;
 import java.util.Objects;
 import java.util.UUID;
 
-/**
- * Disparo de uma mesma mensagem para vários destinatários de um cliente. A mensagem pode levar uma mídia
- * (ex.: o encarte de ofertas em imagem); nesse caso o conteúdo é a legenda.
- */
 public record Campanha(UUID id, UUID clienteId, String nome, String conteudo, Midia midia, Prioridade prioridade,
                        int totalDestinatarios, BigDecimal custoTotal, Instant criadaEm) {
-
     public static final int MAXIMO_DESTINATARIOS = 1000;
 
     public Campanha {

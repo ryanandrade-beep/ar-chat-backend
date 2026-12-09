@@ -12,7 +12,6 @@ import java.util.UUID;
 
 @Repository
 class LiberacoesDeMensagensJdbc implements LiberacoesDeMensagens {
-
     private final JdbcTemplate jdbc;
     private final EntityManager entityManager;
 

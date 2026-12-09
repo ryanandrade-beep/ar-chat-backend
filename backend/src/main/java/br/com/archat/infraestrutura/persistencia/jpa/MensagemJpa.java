@@ -14,7 +14,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface MensagemJpa extends JpaRepository<MensagemEntity, UUID>, JpaSpecificationExecutor<MensagemEntity> {
-
     @Query("""
             select m from MensagemEntity m, ConversaEntity c
             where m.conversaId = c.id and m.id = :mensagemId and c.clienteId = :clienteId""")

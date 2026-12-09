@@ -4,7 +4,6 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 public final class AutenticacaoDtos {
-
     private AutenticacaoDtos() {
     }
 
@@ -13,7 +12,6 @@ public final class AutenticacaoDtos {
 
     public record ClientAuthResponse(String token, ClienteDtos.ClientResponse client, String role, String userName,
                                      java.util.UUID operatorId) {
-
         public ClientAuthResponse(String token, ClienteDtos.ClientResponse client) {
             this(token, client, "owner", client.name(), null);
         }

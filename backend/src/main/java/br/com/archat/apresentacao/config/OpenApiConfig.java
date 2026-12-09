@@ -14,7 +14,6 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 class OpenApiConfig {
-
     static {
         SpringDocUtils.getConfig().addRequestWrapperToIgnore(ClienteAutenticado.class, AdministradorAutenticado.class,
                 UsuarioAutenticado.class);

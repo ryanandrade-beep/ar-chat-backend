@@ -9,7 +9,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface DestinatarioJpa extends JpaRepository<DestinatarioEntity, UUID> {
-
     List<DestinatarioEntity> findByClienteIdOrderByNomeAsc(UUID clienteId);
 
     Optional<DestinatarioEntity> findByClienteIdAndTelefone(UUID clienteId, String telefone);

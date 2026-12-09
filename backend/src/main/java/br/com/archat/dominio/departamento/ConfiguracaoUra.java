@@ -9,14 +9,11 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 
-/**
- * URA (atendimento automático) da workspace: mensagem de boas-vindas, pergunta com o menu de departamentos,
- * quantas respostas inválidas aceita antes de encaminhar ao departamento padrão e se ignora grupos.
- * {@code {nome}} nas mensagens é trocado pelo nome do contato.
- */
 public class ConfiguracaoUra {
-
     public static final String BOAS_VINDAS_PADRAO = "Olá {nome}, seja bem-vindo(a) ao nosso atendimento!";
+    public static final String BOAS_VINDAS_SEM_URA_PADRAO =
+            "Olá {nome}, seja bem-vindo(a) ao nosso atendimento! Seu protocolo é {protocolo}. Como podemos te ajudar hoje?";
+    public static final String ESPERA_PADRAO = "Recebemos sua mensagem! Em instantes um atendente vai te responder.";
     public static final String PERGUNTA_PADRAO = "Para melhor atender, com qual departamento deseja falar? Responda com o número:";
 
     private final UUID clienteId;
@@ -26,6 +23,8 @@ public class ConfiguracaoUra {
     private int maximoTentativas;
     private UUID departamentoPadraoId;
     private boolean ignorarGrupos;
+    private String mensagemBoasVindasSemUra = BOAS_VINDAS_SEM_URA_PADRAO;
+    private String mensagemEspera = ESPERA_PADRAO;
 
     public ConfiguracaoUra(UUID clienteId, boolean ativa, String mensagemBoasVindas, String mensagemPergunta,
                            int maximoTentativas, UUID departamentoPadraoId, boolean ignorarGrupos) {
@@ -54,8 +53,37 @@ public class ConfiguracaoUra {
         this.ignorarGrupos = ignorarGrupos;
     }
 
+    public void alterarSemUra(String boasVindasSemUra, String espera) {
+        if ((boasVindasSemUra != null && boasVindasSemUra.length() > 1000) || (espera != null && espera.length() > 1000)) {
+            throw new RegraDeNegocioException("As mensagens de boas-vindas e de espera podem ter até 1.000 caracteres");
+        }
+        this.mensagemBoasVindasSemUra = boasVindasSemUra == null ? "" : boasVindasSemUra.strip();
+        this.mensagemEspera = espera == null ? "" : espera.strip();
+    }
+
     public String boasVindas(String nomeContato) {
-        return mensagemBoasVindas.replace("{nome}", nomeContato == null ? "" : nomeContato).replaceAll(" +", " ");
+        return boasVindas(nomeContato, null);
+    }
+
+    public String boasVindas(String nomeContato, String protocolo) {
+        return preencher(mensagemBoasVindas, nomeContato, protocolo);
+    }
+
+    public String boasVindasSemUra(String nomeContato, String protocolo) {
+        return preencher(mensagemBoasVindasSemUra, nomeContato, protocolo);
+    }
+
+    public String espera(String nomeContato, String protocolo) {
+        return preencher(mensagemEspera, nomeContato, protocolo);
+    }
+
+    static String preencher(String modelo, String nomeContato, String protocolo) {
+        if (modelo == null || modelo.isBlank()) {
+            return "";
+        }
+        return modelo.replace("{nome}", nomeContato == null ? "" : nomeContato)
+                .replace("{protocolo}", protocolo == null ? "" : protocolo)
+                .replaceAll(" +", " ").replace(" ,", ",").replace(" .", ".");
     }
 
     public String menu(List<Departamento> departamentos) {
@@ -89,4 +117,6 @@ public class ConfiguracaoUra {
     public int maximoTentativas() { return maximoTentativas; }
     public UUID departamentoPadraoId() { return departamentoPadraoId; }
     public boolean ignorarGrupos() { return ignorarGrupos; }
+    public String mensagemBoasVindasSemUra() { return mensagemBoasVindasSemUra; }
+    public String mensagemEspera() { return mensagemEspera; }
 }

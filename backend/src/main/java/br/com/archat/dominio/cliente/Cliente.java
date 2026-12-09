@@ -8,9 +8,7 @@ import java.time.Instant;
 import java.util.Objects;
 import java.util.UUID;
 
-/** Empresa (PF ou PJ) que usa a plataforma para conversar com os seus clientes. */
 public class Cliente {
-
     private final UUID id;
     private String nome;
     private final Documento documento;

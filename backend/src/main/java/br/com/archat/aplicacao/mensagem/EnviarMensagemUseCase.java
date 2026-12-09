@@ -26,12 +26,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.UUID;
 
-/**
- * Cobra a mensagem e a coloca na fila. A cobrança, a transação e a mensagem são gravadas juntas;
- * a mensagem só entra na fila depois disso, para o worker nunca ver uma mensagem que não existe no banco.
- */
 public class EnviarMensagemUseCase {
-
     private final ClienteRepositorio clientes;
     private final DestinatarioRepositorio destinatarios;
     private final ConversaRepositorio conversas;
@@ -124,7 +119,6 @@ public class EnviarMensagemUseCase {
 
     public record Comando(UUID clienteId, UUID conversaId, UUID destinatarioId, String conteudo, Midia midia,
                           Prioridade prioridade, UUID operadorId, ContatoCompartilhado contato) {
-
         public Comando(UUID clienteId, UUID conversaId, UUID destinatarioId, String conteudo, Midia midia,
                        Prioridade prioridade, UUID operadorId) {
             this(clienteId, conversaId, destinatarioId, conteudo, midia, prioridade, operadorId, null);

@@ -24,7 +24,6 @@ import java.util.UUID;
 import static org.assertj.core.api.Assertions.assertThat;
 
 class DespacharIntegracoesTest {
-
     private final UUID empresa = UUID.randomUUID();
     private final Instant inicio = Instant.parse("2026-11-25T12:00:00Z");
     private Instant agora = inicio;

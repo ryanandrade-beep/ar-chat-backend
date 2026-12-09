@@ -13,12 +13,7 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-/**
- * Tradução entre os enums do domínio (em português) e os valores do contrato da API
- * (em inglês, padrão comum em APIs REST).
- */
 public final class ApiEnums {
-
     private static final Map<TipoPlano, String> PLANOS = Map.of(TipoPlano.PRE_PAGO, "prepaid", TipoPlano.POS_PAGO, "postpaid");
     private static final Map<Prioridade, String> PRIORIDADES = Map.of(Prioridade.NORMAL, "normal", Prioridade.URGENTE, "urgent");
     private static final Map<StatusMensagem, String> STATUS = Map.of(

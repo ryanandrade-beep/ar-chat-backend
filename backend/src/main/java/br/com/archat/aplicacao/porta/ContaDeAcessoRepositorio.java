@@ -6,7 +6,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface ContaDeAcessoRepositorio {
-
     void salvar(ContaDeAcesso conta);
 
     Optional<ContaDeAcesso> buscarPorEmail(String email);

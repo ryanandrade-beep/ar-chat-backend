@@ -8,7 +8,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface ConversaJpa extends JpaRepository<ConversaEntity, UUID> {
-
     Optional<ConversaEntity> findByDestinatarioId(UUID destinatarioId);
 
     List<ConversaEntity> findByClienteIdOrderByDataUltimaMensagemDesc(UUID clienteId);

@@ -15,7 +15,6 @@ import java.time.Clock;
 import java.time.Instant;
 
 public class CadastrarClienteUseCase {
-
     private final ClienteRepositorio clientes;
     private final TransacaoRepositorio transacoes;
     private final UnidadeDeTrabalho unidadeDeTrabalho;

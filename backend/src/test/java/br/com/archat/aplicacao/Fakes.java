@@ -37,9 +37,7 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Supplier;
 
-/** Implementações em memória das portas, para testar os casos de uso sem banco nem Spring. */
 final class Fakes {
-
     private Fakes() {
     }
 

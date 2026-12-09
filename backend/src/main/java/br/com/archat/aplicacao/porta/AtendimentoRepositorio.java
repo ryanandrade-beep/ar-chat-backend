@@ -8,7 +8,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface AtendimentoRepositorio {
-
     void salvar(Atendimento atendimento);
 
     Optional<Atendimento> buscarAbertoDaConversa(UUID conversaId);

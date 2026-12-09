@@ -2,7 +2,6 @@ package br.com.archat.dominio.atendimento;
 
 import java.util.Set;
 
-/** Estados de um atendimento e as transições permitidas entre eles. */
 public enum StatusAtendimento {
     AGUARDANDO,
     EM_ANDAMENTO,

@@ -21,7 +21,6 @@ import java.util.List;
 @RequestMapping("/whatsapp")
 @Tag(name = "WhatsApp", description = "Conexão do número de WhatsApp da empresa (feita pelo administrador da empresa)")
 class WhatsAppController {
-
     private final GerenciarConexaoWhatsAppUseCase conexao;
 
     WhatsAppController(GerenciarConexaoWhatsAppUseCase conexao) {
@@ -67,7 +66,6 @@ class WhatsAppController {
     }
 
     record ConnectionResponse(String provider, boolean connected, boolean phoneOnline, String detail) {
-
         static ConnectionResponse de(SituacaoConexao s) {
             return new ConnectionResponse(s.provedor(), s.conectado(), s.celularOnline(), s.detalhe());
         }
@@ -80,7 +78,6 @@ class WhatsAppController {
     }
 
     record GroupResponse(String id, String name) {
-
         static GroupResponse de(GrupoWhatsApp g) {
             return new GroupResponse(g.id(), g.nome());
         }

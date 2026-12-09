@@ -8,10 +8,8 @@ import com.tngtech.archunit.lang.ArchRule;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 import static com.tngtech.archunit.library.Architectures.layeredArchitecture;
 
-/** Garante a regra de dependência da arquitetura limpa: as camadas internas não conhecem as externas. */
 @AnalyzeClasses(packages = "br.com.archat", importOptions = ImportOption.DoNotIncludeTests.class)
 class ArquiteturaLimpaTest {
-
     @ArchTest
     static final ArchRule camadas = layeredArchitecture().consideringOnlyDependenciesInLayers()
             .layer("Domínio").definedBy("..dominio..")

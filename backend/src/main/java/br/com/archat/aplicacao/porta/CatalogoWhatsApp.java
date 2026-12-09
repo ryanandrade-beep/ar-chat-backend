@@ -4,7 +4,6 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 
-/** Catálogo, pedido e status de pedido do WhatsApp Business da empresa. */
 public interface CatalogoWhatsApp {
     PaginaDoCatalogo listar(UUID clienteId, String cursor);
 

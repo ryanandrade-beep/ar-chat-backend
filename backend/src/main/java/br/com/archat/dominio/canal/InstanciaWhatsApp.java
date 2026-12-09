@@ -6,12 +6,7 @@ import java.time.Instant;
 import java.util.Objects;
 import java.util.UUID;
 
-/**
- * Instância da Z-API de uma empresa: o número de WhatsApp dela. O backoffice vincula o ID e o token; quem lê
- * o QR Code (ou digita o código) é o administrador da empresa.
- */
 public record InstanciaWhatsApp(UUID clienteId, String instancia, String token, Instant vinculadaEm) {
-
     public InstanciaWhatsApp {
         Objects.requireNonNull(clienteId);
         Objects.requireNonNull(vinculadaEm);

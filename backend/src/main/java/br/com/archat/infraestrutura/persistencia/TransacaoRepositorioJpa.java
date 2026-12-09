@@ -15,7 +15,6 @@ import java.util.UUID;
 
 @Repository
 class TransacaoRepositorioJpa implements TransacaoRepositorio {
-
     private final TransacaoJpa jpa;
 
     TransacaoRepositorioJpa(TransacaoJpa jpa) {

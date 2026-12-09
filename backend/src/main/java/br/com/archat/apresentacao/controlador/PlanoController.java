@@ -33,7 +33,6 @@ import java.util.UUID;
 @RestController
 @Tag(name = "Planos", description = "Planos do backoffice (mensalidade, operadores e preço por mensagem) e assinaturas")
 class PlanoController {
-
     private final GerenciarPlanosUseCase planos;
     private final GerenciarOperadoresUseCase operadores;
 
@@ -92,7 +91,6 @@ class PlanoController {
     record PlanRequest(@NotBlank @Size(max = 60) String name, @NotNull @DecimalMin("0.00") BigDecimal monthlyFee,
                        @NotNull @Min(1) Integer includedOperators, @NotNull @DecimalMin("0.01") BigDecimal normalPrice,
                        @NotNull @DecimalMin("0.01") BigDecimal urgentPrice, Boolean active) {
-
         DadosPlano dados() {
             return new DadosPlano(name, monthlyFee, includedOperators, normalPrice, urgentPrice);
         }
@@ -103,7 +101,6 @@ class PlanoController {
 
     record PlanResponse(UUID id, String name, BigDecimal monthlyFee, int includedOperators, BigDecimal normalPrice,
                         BigDecimal urgentPrice, boolean active, Instant createdAt) {
-
         static PlanResponse de(Plano p) {
             return new PlanResponse(p.id(), p.nome(), p.mensalidade(), p.operadoresIncluidos(), p.precoNormal(),
                     p.precoUrgente(), p.ativo(), p.criadoEm());
@@ -111,7 +108,6 @@ class PlanoController {
     }
 
     record SubscriptionResponse(PlanResponse plan, String status, Instant since, Instant lastCharge, long activeOperators) {
-
         static SubscriptionResponse de(Assinatura a, Plano p, long ativos) {
             return new SubscriptionResponse(PlanResponse.de(p), a.situacao() == Assinatura.Situacao.ATIVA ? "active" : "overdue",
                     a.inicio(), a.ultimaCobranca(), ativos);

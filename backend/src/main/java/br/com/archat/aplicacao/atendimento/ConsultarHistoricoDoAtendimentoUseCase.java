@@ -16,13 +16,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 
-/**
- * Histórico de um atendimento (ticket): as mensagens da conversa trocadas entre a abertura e a finalização,
- * incluindo as notas internas, em ordem cronológica. Uma conversa tem vários atendimentos ao longo do tempo;
- * aqui entra só o trecho do atendimento pedido.
- */
 public class ConsultarHistoricoDoAtendimentoUseCase {
-
     private final AtendimentoRepositorio atendimentos;
     private final ConversaRepositorio conversas;
     private final DestinatarioRepositorio destinatarios;

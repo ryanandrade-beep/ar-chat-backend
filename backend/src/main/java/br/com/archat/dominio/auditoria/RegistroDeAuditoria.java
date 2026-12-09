@@ -4,10 +4,8 @@ import java.time.Instant;
 import java.util.Objects;
 import java.util.UUID;
 
-/** Uma linha da trilha de auditoria. O nome do autor é guardado como estava na hora, mesmo que o operador mude depois. */
 public record RegistroDeAuditoria(UUID id, UUID clienteId, UUID autorId, String autorNome, String acao, String recurso,
                                   String detalhe, Instant criadaEm) {
-
     public RegistroDeAuditoria {
         Objects.requireNonNull(id);
         Objects.requireNonNull(clienteId);

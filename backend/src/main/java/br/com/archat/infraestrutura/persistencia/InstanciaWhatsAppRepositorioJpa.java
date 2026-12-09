@@ -12,7 +12,6 @@ import java.util.UUID;
 
 @Repository
 class InstanciaWhatsAppRepositorioJpa implements InstanciaWhatsAppRepositorio {
-
     private final InstanciaWhatsAppJpa jpa;
 
     InstanciaWhatsAppRepositorioJpa(InstanciaWhatsAppJpa jpa) {

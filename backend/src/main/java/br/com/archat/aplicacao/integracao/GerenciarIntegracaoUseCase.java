@@ -17,7 +17,6 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
-/** Configuração da integração por webhook de saída: URL, eventos, segredo, teste e histórico de envios. */
 public class GerenciarIntegracaoUseCase {
     private static final SecureRandom ALEATORIO = new SecureRandom();
 

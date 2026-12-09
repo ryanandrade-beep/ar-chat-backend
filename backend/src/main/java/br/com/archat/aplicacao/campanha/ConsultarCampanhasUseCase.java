@@ -11,9 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-/** Campanhas do cliente com o andamento das mensagens (quantas enfileiradas, entregues, com falha...). */
 public class ConsultarCampanhasUseCase {
-
     private final CampanhaRepositorio campanhas;
     private final MensagemRepositorio mensagens;
     private final EnvioDeCampanhas envios;
@@ -49,7 +47,6 @@ public class ConsultarCampanhasUseCase {
 
     public record AndamentoCampanha(Campanha campanha, Map<StatusMensagem, Long> mensagensPorStatus,
                                     EnvioDeCampanhas.Envio envio) {
-
         public AndamentoCampanha(Campanha campanha, Map<StatusMensagem, Long> mensagensPorStatus) {
             this(campanha, mensagensPorStatus, null);
         }

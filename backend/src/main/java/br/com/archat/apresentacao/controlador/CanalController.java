@@ -14,7 +14,6 @@ import java.util.List;
 @RequestMapping("/channels")
 @Tag(name = "Canais", description = "Canais de atendimento: WhatsApp Web (disponível) e WhatsApp Business (em breve)")
 class CanalController {
-
     private final ListarCanaisUseCase canais;
 
     CanalController(ListarCanaisUseCase canais) {

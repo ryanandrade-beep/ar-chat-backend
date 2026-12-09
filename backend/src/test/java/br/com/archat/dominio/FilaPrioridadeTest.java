@@ -11,7 +11,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class FilaPrioridadeTest {
-
     @Test
     void filaVaziaNaoDevolveNada() {
         assertThat(new FilaPrioridade<String>(3).proxima()).isEmpty();
